@@ -557,20 +557,14 @@
     .order-card-top {
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
+      align-items: center;
       gap: 8px;
       margin-bottom: 8px;
     }
 
     .order-customer {
-      font-size: 15px;
+      font-size: 16px;
       font-weight: 700;
-    }
-
-    .order-total {
-      font-weight: 700;
-      color: var(--primary-dark);
-      font-size: 14px;
     }
 
     .order-items-list {
@@ -586,6 +580,24 @@
       padding: 8px 10px;
       border-radius: 8px;
       margin-top: 8px;
+    }
+
+    .order-card-total-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--surface-soft);
+      color: var(--primary-dark);
+      padding: 8px 12px;
+      border-radius: 8px;
+      margin-top: 10px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .order-card-total-row strong {
+      font-size: 16px;
+      font-weight: 800;
     }
 
     /* Segmented Tabs */
@@ -887,7 +899,7 @@
       <h1 class="brand-name">LAGUNA</h1>
       <p class="view-subtitle" id="headerSubtitle">Calendar</p>
     </div>
-    <button class="status-pill" id="headerCloudBadge" onclick="jumpToBackupSettings()">Saved on Phone</button>
+    <button class="status-pill" id="headerCloudBadge" onclick="jumpToBackupSettings()">Local</button>
   </header>
 
   <!-- Side Drawer -->
@@ -909,7 +921,7 @@
       </button>
     </nav>
     <div class="drawer-footer">
-      LAGUNA Order Sheet
+      LAGUNA Order Sheet (JPY)
     </div>
   </aside>
 
@@ -1022,7 +1034,7 @@
               <option value="L">Size: L</option>
               <option value="1-Size">1-Size</option>
             </select>
-            <input type="number" id="specialMenuPrice" placeholder="Price" min="0" step="0.01" />
+            <input type="number" id="specialMenuPrice" placeholder="Price (¥)" min="0" step="any" />
             <input type="number" id="specialMenuLimit" placeholder="Max qty" min="1" />
           </div>
           <button class="btn btn-soft btn-block" onclick="addSpecialMenuItem()">Add Special Item</button>
@@ -1062,7 +1074,7 @@
                   <option value="L">L</option>
                   <option value="1-Size">1-Size</option>
                 </select>
-                <input type="number" id="inlineSpecialPrice" placeholder="Price" min="0" step="0.01" />
+                <input type="number" id="inlineSpecialPrice" placeholder="Price (¥)" min="0" step="any" />
                 <input type="number" id="inlineSpecialQty" placeholder="Qty" value="1" min="1" />
               </div>
               <button class="btn btn-soft btn-sm btn-block" onclick="addInlineSpecialToCart()">Attach to Order</button>
@@ -1072,7 +1084,7 @@
 
           <div class="total-bar">
             <span style="font-weight:700;">Total</span>
-            <span id="liveOrderTotal" style="font-size:18px; font-weight:800; color:var(--primary-dark);">$0.00</span>
+            <span id="liveOrderTotal" style="font-size:18px; font-weight:800; color:var(--primary-dark);">¥0</span>
           </div>
 
           <label>Address</label>
@@ -1098,7 +1110,7 @@
         <label>Item Name *</label>
         <input type="text" id="newItemName" placeholder="e.g. Chocolate Cake" />
 
-        <label>Sizes & Prices</label>
+        <label>Sizes & Prices (JPY ¥)</label>
         <div class="size-picker">
           <button type="button" class="size-toggle-btn" id="sizeBtn-S" onclick="toggleSizeOption('S')">S</button>
           <button type="button" class="size-toggle-btn active" id="sizeBtn-M" onclick="toggleSizeOption('M')">M</button>
@@ -1160,18 +1172,6 @@
           <button class="btn btn-outline btn-sm" onclick="restoreFromCloud()">Load from Cloud</button>
         </div>
       </div>
-
-      <!-- Currency -->
-      <div class="card">
-        <div class="card-title">Currency</div>
-        <select id="currencySelect" onchange="changeCurrency(this.value)" style="margin-bottom:0;">
-          <option value="$">$ (Dollar)</option>
-          <option value="₱">₱ (Peso)</option>
-          <option value="¥">¥ (Yen)</option>
-          <option value="€">€ (Euro)</option>
-          <option value="£">£ (Pound)</option>
-        </select>
-      </div>
     </section>
 
   </main>
@@ -1197,7 +1197,7 @@
       <button class="btn btn-soft btn-sm" onclick="closeModal('pasteBackupModal')">Close</button>
     </div>
     <label>Paste your saved backup text:</label>
-    <textarea id="pasteBackupInput" rows="7" placeholder='{"currency":"$","menuLog":...}'></textarea>
+    <textarea id="pasteBackupInput" rows="7" placeholder='{"currency":"¥","menuLog":...}'></textarea>
     <button class="btn btn-primary btn-block" onclick="restoreFromPastedText()">Restore Data</button>
   </div>
 </div>
@@ -1232,7 +1232,6 @@
   let orderCartQty = {};
   let inlineSpecialCart = [];
 
-  // Normalize old 'Regular' size label cleanly to '1-Size'
   function displaySize(sz) {
     return sz === 'Regular' ? '1-Size' : (sz || '1-Size');
   }
@@ -1252,7 +1251,7 @@
 
   // ---------------- STORAGE & DATA SAFETY ----------------
   function emptyAppData() {
-    return { currency: '$', menuLog: [], dailyMenus: {}, orders: [], updatedAt: 0 };
+    return { currency: '¥', menuLog: [], dailyMenus: {}, orders: [], updatedAt: 0 };
   }
 
   function isAppDataEmpty(d) {
@@ -1268,7 +1267,7 @@
       if (raw) {
         const parsed = JSON.parse(raw);
         return {
-          currency: parsed.currency || '$',
+          currency: '¥',
           menuLog: Array.isArray(parsed.menuLog) ? parsed.menuLog : [],
           dailyMenus: parsed.dailyMenus || {},
           orders: Array.isArray(parsed.orders) ? parsed.orders : [],
@@ -1355,7 +1354,7 @@
 
     const idbData = await idbGet('appData');
     if (isAppDataEmpty(appData) && idbData && !isAppDataEmpty(idbData)) {
-      appData = idbData;
+      appData = { ...idbData, currency: '¥' };
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appData)); } catch (e) {}
       renderCalendarView();
       showToast('Recovered data from device backup');
@@ -1369,6 +1368,7 @@
   }
 
   function saveData() {
+    appData.currency = '¥';
     appData.updatedAt = Date.now();
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
@@ -1464,7 +1464,7 @@
         throw new Error('Invalid cloud data');
       }
       appData = {
-        currency: data.currency || '$',
+        currency: '¥',
         menuLog: data.menuLog,
         dailyMenus: data.dailyMenus || {},
         orders: data.orders,
@@ -1606,7 +1606,7 @@
         return showToast('Invalid backup data');
       }
       appData = {
-        currency: imported.currency || '$',
+        currency: '¥',
         menuLog: imported.menuLog,
         dailyMenus: imported.dailyMenus || {},
         orders: imported.orders,
@@ -1657,12 +1657,13 @@
     dayOrders.forEach((order, idx) => {
       const orderTotal = order.items.reduce((s, i) => s + (Number(i.price) * Number(i.qty)), 0);
       const status = order.done ? ' [Done]' : ' [Pending]';
-      lines.push(`${idx + 1}. ${order.customerName} - ${formatMoney(orderTotal)}${status}`);
+      lines.push(`${idx + 1}. ${order.customerName}${status}`);
       order.items.forEach(i => {
-        lines.push(`   ${i.qty} x ${i.name} (${displaySize(i.size)})${i.isSpecial ? ' [Special]' : ''}`);
+        lines.push(`   ${i.qty} x ${i.name} (${displaySize(i.size)})${i.isSpecial ? ' [Special]' : ''} - ${formatMoney(i.price * i.qty)}`);
       });
       if (order.address) lines.push(`   Address: ${order.address}`);
       if (order.notes) lines.push(`   Notes: ${order.notes}`);
+      lines.push(`   Order Total: ${formatMoney(orderTotal)}`);
       lines.push('');
     });
     lines.push(`Daily Total: ${formatMoney(totalRevenue)}`);
@@ -1739,7 +1740,7 @@
 
   function formatMoney(val) {
     const num = Number(val) || 0;
-    return `${appData.currency}${num.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+    return `¥${num.toLocaleString('ja-JP', { minimumFractionDigits: 0, maximumFractionDigits: 2 })}`;
   }
 
   function esc(str) {
@@ -1893,7 +1894,6 @@
     document.getElementById('selectedDateHeading').textContent = formatPrettyDate(selectedDate);
     const dayOrders = appData.orders.filter(o => o.date === selectedDate);
 
-    // Group by item name (and special flag), keeping every size separate
     const groups = {};
     let totalRevenue = 0;
 
@@ -1958,10 +1958,7 @@
         return `
           <div class="order-card ${order.done ? 'done' : ''}">
             <div class="order-card-top">
-              <div>
-                <div class="order-customer">${esc(order.customerName)}</div>
-                <div class="order-total">${formatMoney(orderTotal)}</div>
-              </div>
+              <div class="order-customer">${esc(order.customerName)}</div>
               <button class="btn btn-sm ${order.done ? 'btn-soft' : 'btn-accent'}" onclick="toggleOrderDone('${order.id}')">
                 ${order.done ? 'Done' : 'Mark Done'}
               </button>
@@ -1971,12 +1968,16 @@
                 <li>
                   <strong>${i.qty} x</strong> ${esc(i.name)} <span class="size-badge">${esc(displaySize(i.size))}</span>
                   ${i.isSpecial ? '<span class="special-badge">Special</span>' : ''}
-                  <span style="color:var(--text-muted); font-size:12px;">(${formatMoney(i.price * i.qty)})</span>
+                  <span style="color:var(--text-muted); font-size:12px;">- ${formatMoney(i.price * i.qty)}</span>
                 </li>
               `).join('')}
             </ul>
             ${order.address ? `<div class="order-meta"><strong>Address:</strong> ${esc(order.address)}</div>` : ''}
             ${order.notes ? `<div class="order-meta"><strong>Notes:</strong> ${esc(order.notes)}</div>` : ''}
+            <div class="order-card-total-row">
+              <span>Order Total</span>
+              <strong>${formatMoney(orderTotal)}</strong>
+            </div>
             <div class="btn-row" style="margin-top:10px;">
               <button class="btn btn-soft btn-sm" onclick="editOrder('${order.id}')">Edit</button>
               <button class="btn btn-danger-soft btn-sm" onclick="deleteOrder('${order.id}')">Delete</button>
@@ -2438,7 +2439,6 @@
 
   // ---------------- MENU & BACKUP (SETTINGS) ----------------
   function renderSettingsView() {
-    document.getElementById('currencySelect').value = appData.currency;
     renderSizePriceInputs();
     renderSettingsMenuLog();
     renderBackupStatus();
@@ -2465,7 +2465,7 @@
     container.innerHTML = selected.map(sz => `
       <div class="size-price-row">
         <span>${sz}</span>
-        <input type="number" min="0" step="0.01" placeholder="Price (${appData.currency})"
+        <input type="number" min="0" step="any" placeholder="Price (¥)"
           value="${esc(sizePrices[sz])}"
           oninput="sizePrices['${sz}'] = this.value" />
       </div>
@@ -2592,13 +2592,6 @@
         </div>
       `;
     }).join('');
-  }
-
-  function changeCurrency(val) {
-    appData.currency = val;
-    saveData();
-    renderSettingsView();
-    showToast(`Currency set to ${val}`);
   }
 
   // Init
