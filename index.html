@@ -5,28 +5,28 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="theme-color" content="#C21875" />
+  <meta name="theme-color" content="#BF1B6A" />
   <title>LAGUNA</title>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23C21875'/><text x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-size='50' font-family='sans-serif' font-weight='700'>L</text></svg>">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23BF1B6A'/><text x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-size='52' font-family='sans-serif' font-weight='600'>L</text></svg>">
   <style>
     :root {
-      --bg: #FDF7FA;
+      --bg: #FDF9FB;
       --surface: #FFFFFF;
-      --surface-soft: #F9EAF2;
-      --primary: #C21875;
-      --primary-dark: #931158;
-      --primary-light: #FCE7F3;
-      --accent: #7A144D;
-      --accent-light: #F6DCEB;
-      --text: #27131D;
-      --text-muted: #7C5C6C;
-      --border: #EED7E4;
-      --danger: #BE123C;
-      --danger-light: #FFE4EA;
-      --warn-bg: #FDF0F6;
-      --warn-border: #F2BBD6;
-      --shadow: 0 2px 12px rgba(147, 17, 88, 0.05);
-      --radius: 14px;
+      --surface-soft: #F9EBF2;
+      --primary: #BF1B6A;
+      --primary-hover: #9C1355;
+      --accent: #BF1B6A;
+      --accent-soft: #FCEAF3;
+      --ok: #2D6A4F;
+      --ok-soft: #E8F3EE;
+      --text: #1F181C;
+      --text-muted: #6E5F67;
+      --border: #EEDCE5;
+      --danger: #B83A3A;
+      --danger-soft: #FCECEC;
+      --warn-bg: #FFF5F9;
+      --warn-text: #8C154D;
+      --radius: 12px;
     }
 
     * {
@@ -37,9 +37,10 @@
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background-color: #F2E4EC;
+      background-color: #EFE2E9;
       color: var(--text);
       line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
     }
 
     .app-shell {
@@ -48,9 +49,10 @@
       margin: 0 auto;
       background: var(--bg);
       position: relative;
-      box-shadow: 0 0 32px rgba(122, 20, 77, 0.09);
       display: flex;
       flex-direction: column;
+      border-left: 1px solid var(--border);
+      border-right: 1px solid var(--border);
     }
 
     /* Header */
@@ -66,9 +68,9 @@
       gap: 12px;
     }
 
-    .icon-btn {
-      background: rgba(255, 255, 255, 0.16);
-      border: none;
+    .menu-btn {
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.25);
       color: #FFFFFF;
       width: 40px;
       height: 40px;
@@ -78,6 +80,7 @@
       justify-content: center;
       cursor: pointer;
       flex-shrink: 0;
+      padding: 0;
     }
 
     .header-titles {
@@ -86,22 +89,22 @@
     }
 
     .brand-name {
-      font-size: 17px;
-      font-weight: 800;
+      font-size: 16px;
+      font-weight: 700;
       letter-spacing: 2px;
       margin: 0;
     }
 
     .view-subtitle {
-      font-size: 11px;
-      opacity: 0.88;
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.88);
       margin: 0;
     }
 
     .status-pill {
-      background: rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.2);
       color: #FFFFFF;
-      border: 1px solid rgba(255, 255, 255, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.35);
       border-radius: 20px;
       padding: 5px 11px;
       font-size: 11px;
@@ -111,15 +114,27 @@
       flex-shrink: 0;
     }
 
+    .status-pill.synced {
+      background: var(--ok-soft);
+      color: var(--ok);
+      border-color: transparent;
+    }
+
+    .status-pill.error {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border-color: transparent;
+    }
+
     /* Side Drawer */
     .drawer-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(39, 19, 29, 0.42);
+      background: rgba(31, 24, 28, 0.38);
       z-index: 50;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.22s ease;
+      transition: opacity 0.2s ease;
     }
 
     .drawer-backdrop.open {
@@ -132,15 +147,15 @@
       top: 0;
       bottom: 0;
       left: 0;
-      width: 268px;
+      width: 260px;
       max-width: 80vw;
       background: var(--surface);
       z-index: 60;
       transform: translateX(-100%);
-      transition: transform 0.24s ease;
+      transition: transform 0.22s ease;
       display: flex;
       flex-direction: column;
-      box-shadow: 4px 0 24px rgba(122, 20, 77, 0.14);
+      border-right: 1px solid var(--border);
     }
 
     .side-drawer.open {
@@ -150,64 +165,64 @@
     .drawer-header {
       background: var(--primary);
       color: #FFFFFF;
-      padding: 26px 20px 20px;
+      padding: 26px 20px 18px;
     }
 
     .drawer-header h2 {
       margin: 0;
-      font-size: 20px;
-      font-weight: 800;
+      font-size: 18px;
       letter-spacing: 2.5px;
+      font-weight: 700;
     }
 
     .drawer-header p {
       margin: 4px 0 0;
       font-size: 12px;
-      opacity: 0.85;
+      color: rgba(255, 255, 255, 0.85);
     }
 
     .drawer-nav {
-      padding: 16px 12px;
+      padding: 12px;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 4px;
       flex: 1;
     }
 
     .side-tab-btn {
       display: flex;
       align-items: center;
-      gap: 12px;
+      justify-content: space-between;
       width: 100%;
       padding: 13px 14px;
       border: none;
-      border-radius: 11px;
+      border-radius: 10px;
       background: transparent;
       color: var(--text);
       font-size: 15px;
-      font-weight: 600;
+      font-weight: 500;
       text-align: left;
       cursor: pointer;
     }
 
     .side-tab-btn.active {
-      background: var(--primary-light);
-      color: var(--primary-dark);
+      background: var(--accent-soft);
+      color: var(--primary-hover);
+      font-weight: 700;
     }
 
     .drawer-footer {
-      padding: 16px;
+      padding: 16px 20px;
       border-top: 1px solid var(--border);
       font-size: 12px;
       color: var(--text-muted);
-      text-align: center;
     }
 
-    /* Main Layout */
+    /* Main Content */
     .main-content {
       padding: 14px;
       flex: 1;
-      padding-bottom: 44px;
+      padding-bottom: 48px;
     }
 
     .view-section {
@@ -220,10 +235,10 @@
 
     .backup-banner {
       background: var(--warn-bg);
-      color: var(--primary-dark);
-      border: 1px solid var(--warn-border);
-      border-radius: 12px;
-      padding: 11px 12px;
+      color: var(--warn-text);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 11px 14px;
       margin-bottom: 12px;
       font-size: 13px;
       display: flex;
@@ -232,12 +247,12 @@
       gap: 10px;
     }
 
+    /* Cards & Controls */
     .card {
       background: var(--surface);
       border-radius: var(--radius);
       padding: 16px;
-      margin-bottom: 14px;
-      box-shadow: var(--shadow);
+      margin-bottom: 12px;
       border: 1px solid var(--border);
     }
 
@@ -260,7 +275,6 @@
       margin: 0 0 10px 0;
     }
 
-    /* Buttons */
     .btn {
       display: inline-flex;
       align-items: center;
@@ -268,47 +282,47 @@
       gap: 6px;
       padding: 10px 14px;
       border-radius: 10px;
-      border: none;
+      border: 1px solid transparent;
       font-size: 14px;
       font-weight: 600;
       cursor: pointer;
-      min-height: 44px;
-      transition: opacity 0.15s;
+      min-height: 42px;
+      font-family: inherit;
     }
 
     .btn:active {
-      opacity: 0.78;
+      opacity: 0.8;
     }
 
     .btn-primary {
       background: var(--primary);
-      color: #FFFFFF;
-    }
-
-    .btn-outline {
-      background: transparent;
-      color: var(--primary-dark);
-      border: 1.5px solid var(--border);
-    }
-
-    .btn-soft {
-      background: var(--surface-soft);
-      color: var(--primary-dark);
+      color: #FFF;
     }
 
     .btn-accent {
-      background: var(--accent);
-      color: #FFFFFF;
+      background: var(--primary);
+      color: #FFF;
+    }
+
+    .btn-soft {
+      background: var(--bg);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-ok-soft {
+      background: var(--ok-soft);
+      color: var(--ok);
     }
 
     .btn-danger-soft {
-      background: var(--danger-light);
+      background: var(--danger-soft);
       color: var(--danger);
     }
 
     .btn-sm {
-      padding: 7px 12px;
-      min-height: 36px;
+      padding: 6px 11px;
+      min-height: 34px;
       font-size: 13px;
       border-radius: 8px;
     }
@@ -327,10 +341,9 @@
       flex: 1;
     }
 
-    /* Inputs */
     label {
       display: block;
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 600;
       color: var(--text-muted);
       margin-bottom: 6px;
@@ -340,15 +353,16 @@
     input[type="url"],
     input[type="number"],
     input[type="date"],
+    input[type="search"],
     select,
     textarea {
       width: 100%;
-      padding: 11px 12px;
-      border: 1.5px solid var(--border);
+      padding: 10px 12px;
+      border: 1px solid var(--border);
       border-radius: 10px;
       font-size: 15px;
       font-family: inherit;
-      background: #FFFFFF;
+      background: #FFF;
       color: var(--text);
       margin-bottom: 12px;
     }
@@ -360,7 +374,20 @@
 
     textarea {
       resize: vertical;
-      min-height: 66px;
+      min-height: 68px;
+    }
+
+    /* Search Bar */
+    .search-wrap {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .search-wrap input {
+      margin-bottom: 0;
+      flex: 1;
+      background: var(--bg);
     }
 
     /* Calendar */
@@ -377,18 +404,15 @@
     }
 
     .cal-nav-btn {
-      background: var(--surface-soft);
-      border: none;
+      background: var(--bg);
+      border: 1px solid var(--border);
       width: 36px;
       height: 36px;
       border-radius: 9px;
       font-size: 16px;
-      font-weight: 700;
+      font-weight: 600;
       cursor: pointer;
-      color: var(--primary-dark);
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      color: var(--text);
     }
 
     .cal-weekdays {
@@ -396,7 +420,7 @@
       grid-template-columns: repeat(7, 1fr);
       text-align: center;
       font-size: 11px;
-      font-weight: 700;
+      font-weight: 600;
       color: var(--text-muted);
       margin-bottom: 6px;
     }
@@ -412,7 +436,6 @@
       border-radius: 10px;
       border: 1.5px solid transparent;
       background: var(--bg);
-      color: var(--text);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -421,6 +444,7 @@
       cursor: pointer;
       font-size: 13px;
       font-weight: 600;
+      color: var(--text);
     }
 
     .cal-day.empty {
@@ -434,7 +458,7 @@
 
     .cal-day.selected {
       background: var(--primary);
-      color: #FFFFFF;
+      color: #FFF;
       border-color: var(--primary);
     }
 
@@ -450,13 +474,13 @@
       font-weight: 700;
       padding: 1px 5px;
       border-radius: 8px;
-      background: var(--primary-light);
-      color: var(--primary-dark);
+      background: var(--accent-soft);
+      color: var(--primary-hover);
     }
 
     .cal-day.selected .cal-order-pill {
       background: rgba(255, 255, 255, 0.25);
-      color: #FFFFFF;
+      color: #FFF;
     }
 
     .cal-menu-dot {
@@ -467,7 +491,7 @@
     }
 
     .cal-day.selected .cal-menu-dot {
-      background: #FFFFFF;
+      background: #FFF;
     }
 
     .cal-legend {
@@ -485,68 +509,55 @@
       gap: 5px;
     }
 
-    /* Production Summary (Size-aware) */
-    .prep-group {
-      padding: 11px 12px;
+    /* Production Summary */
+    .prod-group {
+      padding: 10px 12px;
       background: var(--bg);
       border-radius: 10px;
       margin-bottom: 8px;
-      border: 1px solid var(--border);
     }
 
-    .prep-group-top {
+    .prod-group-header {
+      font-weight: 700;
+      font-size: 14px;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .prod-size-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 8px;
+      font-size: 13px;
+      padding: 3px 0 3px 10px;
+      border-left: 2px solid var(--border);
+      margin-top: 3px;
     }
 
-    .prep-item-name {
-      font-weight: 700;
-      font-size: 14px;
-    }
-
-    .prep-total-muted {
-      font-size: 12px;
-      font-weight: 600;
+    .prod-size-label {
       color: var(--text-muted);
+      font-weight: 600;
     }
 
-    .prep-sizes-wrap {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    .prep-size-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
+    .prod-size-qty {
+      font-weight: 700;
+      color: var(--primary-hover);
       background: var(--surface);
       border: 1px solid var(--border);
-      padding: 4px 10px;
-      border-radius: 8px;
+      padding: 1px 10px;
+      border-radius: 12px;
       font-size: 13px;
-    }
-
-    .prep-size-count {
-      font-weight: 800;
-      color: var(--primary-dark);
-    }
-
-    .prep-size-label {
-      font-weight: 600;
-      color: var(--text-muted);
-      font-size: 12px;
     }
 
     /* Order Cards */
     .order-card {
-      border: 1.5px solid var(--border);
-      border-radius: 12px;
-      padding: 13px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
       margin-bottom: 10px;
-      background: #FFFFFF;
+      background: #FFF;
     }
 
     .order-card.done {
@@ -557,14 +568,20 @@
     .order-card-top {
       display: flex;
       justify-content: space-between;
-      align-items: center;
+      align-items: flex-start;
       gap: 8px;
       margin-bottom: 8px;
     }
 
     .order-customer {
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 700;
+    }
+
+    .order-total {
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 14px;
     }
 
     .order-items-list {
@@ -577,68 +594,51 @@
       font-size: 13px;
       color: var(--text-muted);
       background: var(--bg);
-      padding: 8px 10px;
+      padding: 7px 10px;
       border-radius: 8px;
-      margin-top: 8px;
+      margin-top: 6px;
     }
 
-    .order-card-total-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: var(--surface-soft);
-      color: var(--primary-dark);
-      padding: 8px 12px;
-      border-radius: 8px;
-      margin-top: 10px;
-      font-size: 14px;
-      font-weight: 600;
-    }
-
-    .order-card-total-row strong {
-      font-size: 16px;
-      font-weight: 800;
-    }
-
-    /* Segmented Tabs */
+    /* Segmented Sub-tabs */
     .segmented-tabs {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      background: var(--surface-soft);
+      background: var(--bg);
       padding: 4px;
-      border-radius: 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
       gap: 4px;
     }
 
     .segmented-btn {
-      padding: 10px 8px;
+      padding: 9px 8px;
       border: none;
       border-radius: 8px;
       background: transparent;
       font-size: 13px;
-      font-weight: 700;
+      font-weight: 600;
       color: var(--text-muted);
       cursor: pointer;
     }
 
     .segmented-btn.active {
-      background: var(--surface);
-      color: var(--primary-dark);
-      box-shadow: 0 1px 4px rgba(147, 17, 88, 0.08);
+      background: var(--primary);
+      color: #FFFFFF;
+      font-weight: 700;
     }
 
     .date-bar {
       display: flex;
       align-items: center;
       gap: 8px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .date-bar input[type="date"] {
       margin-bottom: 0;
       flex: 1;
       text-align: center;
-      font-weight: 700;
+      font-weight: 600;
     }
 
     /* Item Rows */
@@ -661,7 +661,7 @@
     }
 
     .item-title {
-      font-weight: 700;
+      font-weight: 600;
       font-size: 14px;
     }
 
@@ -670,66 +670,71 @@
       color: var(--text-muted);
     }
 
-    .size-badge {
+    .tag {
       display: inline-block;
       background: var(--surface-soft);
-      color: var(--primary-dark);
+      color: var(--text);
       font-size: 11px;
-      font-weight: 700;
-      padding: 2px 7px;
+      font-weight: 600;
+      padding: 1px 7px;
       border-radius: 6px;
       margin-left: 4px;
     }
 
-    .special-badge {
-      display: inline-block;
-      background: var(--primary-light);
-      color: var(--primary-dark);
-      border: 1px solid var(--warn-border);
-      font-size: 11px;
-      font-weight: 700;
-      padding: 1px 6px;
-      border-radius: 6px;
-      margin-left: 4px;
+    .tag-special {
+      background: var(--accent-soft);
+      color: var(--primary-hover);
     }
 
+    .tag-done {
+      background: var(--ok-soft);
+      color: var(--ok);
+    }
+
+    /* Direct Entry + Stepper */
     .qty-stepper {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 4px;
+      flex-shrink: 0;
     }
 
     .qty-btn {
       width: 34px;
-      height: 34px;
+      height: 36px;
       border-radius: 8px;
-      border: 1.5px solid var(--border);
-      background: var(--surface);
-      font-size: 17px;
-      font-weight: 700;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-size: 16px;
+      font-weight: 600;
       cursor: pointer;
-      color: var(--primary-dark);
+      color: var(--text);
       display: flex;
       align-items: center;
       justify-content: center;
+      padding: 0;
     }
 
-    .qty-val {
-      min-width: 24px;
+    .qty-input {
+      width: 54px !important;
+      height: 36px;
+      margin-bottom: 0 !important;
+      padding: 4px !important;
       text-align: center;
       font-weight: 700;
-      font-size: 15px;
+      font-size: 14px !important;
+      border-radius: 8px !important;
     }
 
     .stock-input {
-      width: 74px !important;
+      width: 76px !important;
       margin-bottom: 0 !important;
       padding: 6px 8px !important;
       text-align: center;
       font-size: 13px !important;
     }
 
-    /* Size Selector Pills */
+    /* Size Selector Pills in Settings */
     .size-picker {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -739,10 +744,10 @@
 
     .size-toggle-btn {
       padding: 10px 4px;
-      border: 1.5px solid var(--border);
+      border: 1px solid var(--border);
       border-radius: 10px;
-      background: #FFFFFF;
-      font-weight: 700;
+      background: #FFF;
+      font-weight: 600;
       font-size: 13px;
       cursor: pointer;
       color: var(--text);
@@ -750,7 +755,7 @@
 
     .size-toggle-btn.active {
       background: var(--primary);
-      color: #FFFFFF;
+      color: #FFF;
       border-color: var(--primary);
     }
 
@@ -765,8 +770,8 @@
     }
 
     .size-price-row span {
-      font-weight: 700;
-      min-width: 76px;
+      font-weight: 600;
+      min-width: 72px;
       font-size: 13px;
     }
 
@@ -786,8 +791,8 @@
     }
 
     .check-box {
-      width: 21px;
-      height: 21px;
+      width: 20px;
+      height: 20px;
       accent-color: var(--primary);
       cursor: pointer;
       flex-shrink: 0;
@@ -800,7 +805,6 @@
       font-size: 12px;
       color: var(--text-muted);
       margin-bottom: 12px;
-      border: 1px solid var(--border);
     }
 
     .total-bar {
@@ -808,7 +812,7 @@
       justify-content: space-between;
       align-items: center;
       padding: 12px 14px;
-      background: var(--surface-soft);
+      background: var(--accent-soft);
       border-radius: 10px;
       margin-bottom: 14px;
     }
@@ -817,7 +821,7 @@
     .modal-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(39, 19, 29, 0.5);
+      background: rgba(31, 24, 28, 0.45);
       z-index: 80;
       display: none;
       align-items: center;
@@ -831,13 +835,13 @@
 
     .modal-card {
       background: var(--surface);
-      border-radius: 16px;
+      border-radius: 14px;
       padding: 18px;
       width: 100%;
       max-width: 440px;
       max-height: 85vh;
       overflow-y: auto;
-      box-shadow: 0 12px 32px rgba(39, 19, 29, 0.22);
+      border: 1px solid var(--border);
     }
 
     .toast {
@@ -845,15 +849,15 @@
       bottom: 20px;
       left: 50%;
       transform: translateX(-50%) translateY(80px);
-      background: var(--text);
-      color: #FFFFFF;
-      padding: 11px 18px;
+      background: var(--primary-hover);
+      color: #FFF;
+      padding: 10px 18px;
       border-radius: 24px;
       font-size: 13px;
       font-weight: 600;
       z-index: 100;
       opacity: 0;
-      transition: all 0.25s ease;
+      transition: all 0.22s ease;
       pointer-events: none;
       max-width: 90vw;
       text-align: center;
@@ -866,20 +870,14 @@
 
     .empty-msg {
       text-align: center;
-      padding: 18px 10px;
+      padding: 16px 10px;
       color: var(--text-muted);
-      font-size: 14px;
+      font-size: 13px;
     }
 
     .over-limit {
       color: var(--danger);
       font-weight: 700;
-    }
-
-    .divider {
-      border: none;
-      border-top: 1px solid var(--border);
-      margin: 14px 0;
     }
   </style>
 </head>
@@ -888,11 +886,11 @@
 <div class="app-shell">
   <!-- Header -->
   <header class="app-header">
-    <button class="icon-btn" onclick="toggleDrawer(true)" aria-label="Menu">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
-        <line x1="4" y1="7" x2="20" y2="7"></line>
-        <line x1="4" y1="12" x2="20" y2="12"></line>
-        <line x1="4" y1="17" x2="20" y2="17"></line>
+    <button class="menu-btn" onclick="toggleDrawer(true)" aria-label="Open menu">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <line x1="3" y1="6" x2="21" y2="6"></line>
+        <line x1="3" y1="12" x2="21" y2="12"></line>
+        <line x1="3" y1="18" x2="21" y2="18"></line>
       </svg>
     </button>
     <div class="header-titles">
@@ -907,21 +905,21 @@
   <aside class="side-drawer" id="sideDrawer">
     <div class="drawer-header">
       <h2>LAGUNA</h2>
-      <p>Order Organizer</p>
+      <p>Order Manager</p>
     </div>
     <nav class="drawer-nav">
       <button class="side-tab-btn active" id="nav-calendar" onclick="switchView('calendar')">
         <span>Calendar</span>
       </button>
       <button class="side-tab-btn" id="nav-orders" onclick="switchView('orders')">
-        <span>Take Orders</span>
+        <span>Orders</span>
       </button>
       <button class="side-tab-btn" id="nav-settings" onclick="switchView('settings')">
-        <span>Menu & Backup</span>
+        <span>Settings</span>
       </button>
     </nav>
     <div class="drawer-footer">
-      LAGUNA Order Sheet (JPY)
+      Saved automatically on device
     </div>
   </aside>
 
@@ -932,18 +930,18 @@
     <section id="view-calendar" class="view-section active">
       <div class="backup-banner" id="backupReminderBanner" style="display:none;">
         <div>
-          <strong>Reminder:</strong> Save a backup copy in Menu & Backup.
+          <strong>Backup reminder:</strong> Save a backup copy in Settings to protect your orders.
         </div>
-        <button class="btn btn-primary btn-sm" onclick="jumpToBackupSettings()">Back up</button>
+        <button class="btn btn-soft btn-sm" onclick="jumpToBackupSettings()">Settings</button>
       </div>
 
       <div class="card">
         <div class="cal-header">
-          <button class="cal-nav-btn" onclick="changeMonth(-1)" aria-label="Previous month">&lsaquo;</button>
+          <button class="cal-nav-btn" onclick="changeMonth(-1)">&lsaquo;</button>
           <div class="cal-month-label" id="calMonthLabel">Month Year</div>
           <div style="display:flex; gap:6px;">
             <button class="btn btn-soft btn-sm" onclick="goToday()">Today</button>
-            <button class="cal-nav-btn" onclick="changeMonth(1)" aria-label="Next month">&rsaquo;</button>
+            <button class="cal-nav-btn" onclick="changeMonth(1)">&rsaquo;</button>
           </div>
         </div>
         <div class="cal-weekdays">
@@ -956,151 +954,159 @@
         </div>
       </div>
 
-      <!-- Selected Date Summary -->
+      <!-- Selected Date Details -->
       <div class="card">
         <div class="card-title">
           <span id="selectedDateHeading">Selected Date</span>
         </div>
-
-        <div class="btn-row" style="margin-bottom: 10px;">
+        <div class="btn-row" style="margin-bottom: 8px;">
           <button class="btn btn-soft" onclick="openOrderTakingForDate('menu')">Set Menu</button>
-          <button class="btn btn-primary" onclick="openOrderTakingForDate('order')">+ Add Order</button>
+          <button class="btn btn-primary" onclick="openOrderTakingForDate('order')">Add Order</button>
         </div>
-
         <div class="btn-row" style="margin-bottom: 16px;">
-          <button class="btn btn-outline btn-sm" onclick="shareDailyOrderToMemo()">Share to Memo</button>
-          <button class="btn btn-outline btn-sm" onclick="copyDailyOrderText()">Copy Daily Order</button>
+          <button class="btn btn-soft btn-sm" onclick="shareDailyOrderToMemo()">Share to Memo</button>
+          <button class="btn btn-soft btn-sm" onclick="copyDailyOrderText()">Copy Order List</button>
         </div>
 
-        <p class="section-label">Items to Make</p>
+        <div class="section-label">Items to Make</div>
         <div id="productionSummary"></div>
       </div>
 
       <div class="card">
         <div class="card-title">
           <span>Customer Orders</span>
-          <span id="dailyRevenueBadge" style="font-size:13px; color: var(--primary-dark);"></span>
+          <span id="dailyRevenueBadge" style="font-size:13px; color: var(--primary);"></span>
         </div>
         <div id="dailyOrdersList"></div>
       </div>
     </section>
 
-    <!-- ==================== VIEW 2: TAKE ORDERS ==================== -->
+    <!-- ==================== VIEW 2: ORDERS ==================== -->
     <section id="view-orders" class="view-section">
-      <div class="card" style="padding: 14px;">
+      <div class="card" style="padding: 12px;">
         <label>Date</label>
         <div class="date-bar">
-          <button class="cal-nav-btn" onclick="shiftSelectedDate(-1)" aria-label="Previous day">&lsaquo;</button>
+          <button class="cal-nav-btn" onclick="shiftSelectedDate(-1)">&lsaquo;</button>
           <input type="date" id="orderDatePicker" onchange="onOrderDateChanged(this.value)" />
-          <button class="cal-nav-btn" onclick="shiftSelectedDate(1)" aria-label="Next day">&rsaquo;</button>
+          <button class="cal-nav-btn" onclick="shiftSelectedDate(1)">&rsaquo;</button>
         </div>
 
         <div class="segmented-tabs">
-          <button class="segmented-btn active" id="subtab-menu" onclick="switchOrderSubtab('menu')">1. Day's Menu</button>
-          <button class="segmented-btn" id="subtab-order" onclick="switchOrderSubtab('order')">2. New Order</button>
+          <button class="segmented-btn active" id="subtab-menu" onclick="switchOrderSubtab('menu')">Day's Menu</button>
+          <button class="segmented-btn" id="subtab-order" onclick="switchOrderSubtab('order')">Add Order</button>
         </div>
       </div>
 
-      <!-- Sub-tab A: Day's Menu -->
+      <!-- Sub-tab A: Set Menu for the Day (Search-first) -->
       <div id="orders-menu-panel">
         <div class="card">
           <div class="card-title">
-            <span>Choose Items for This Day (A-Z)</span>
-            <button class="btn btn-soft btn-sm" onclick="switchView('settings')">Edit Log</button>
+            <span>Add Items to Day's Menu</span>
+            <button class="btn btn-soft btn-sm" onclick="switchView('settings')">Menu Log</button>
           </div>
-          <p style="font-size:12px; color:var(--text-muted); margin-top:-6px; margin-bottom:10px;">
-            Tick the items on the menu for this date. You can also set a max quantity.
-          </p>
-          <div id="dailyMenuChecklist"></div>
+          <div class="search-wrap">
+            <input type="search" id="menuSetupSearch" placeholder="Search menu items..." oninput="renderDailyMenuSetup()" />
+            <button class="btn btn-soft btn-sm" id="clearMenuSearchBtn" style="display:none;" onclick="clearMenuSetupSearch()">Clear</button>
+          </div>
+
+          <div id="menuSearchResultsBox"></div>
+
+          <div style="border-top: 1px solid var(--border); padding-top: 12px; margin-top: 8px;">
+            <div class="section-label">Selected for This Day</div>
+            <div id="selectedDailyMenuList"></div>
+          </div>
         </div>
 
         <div class="card">
           <div class="card-title">Special Orders</div>
           <div class="switch-row">
             <div>
-              <div style="font-weight:700; font-size:14px;">Allow custom special orders</div>
-              <div style="font-size:12px; color:var(--text-muted);">Accept off-menu requests on this date</div>
+              <div style="font-weight:600; font-size:14px;">Allow Special Orders</div>
+              <div style="font-size:12px; color:var(--text-muted);">Allow custom off-menu items on this date</div>
             </div>
             <input type="checkbox" class="check-box" id="allowSpecialToggle" onchange="toggleAllowSpecial(this.checked)" />
           </div>
 
-          <hr class="divider" />
-          <label>Add a one-day special item (optional)</label>
-          <input type="text" id="specialMenuName" placeholder="Item name" />
-          <div style="display:grid; grid-template-columns: 1fr 1fr 1fr; gap:8px;">
-            <select id="specialMenuSize">
-              <option value="S">Size: S</option>
-              <option value="M" selected>Size: M</option>
-              <option value="L">Size: L</option>
-              <option value="1-Size">1-Size</option>
-            </select>
-            <input type="number" id="specialMenuPrice" placeholder="Price (¥)" min="0" step="any" />
-            <input type="number" id="specialMenuLimit" placeholder="Max qty" min="1" />
+          <div style="border-top: 1px solid var(--border); padding-top: 12px;">
+            <label>Add a Special Item (for this date only)</label>
+            <input type="text" id="specialMenuName" placeholder="Item name" />
+            <div style="display:grid; grid-template-columns: 1fr 1fr 1fr; gap:8px;">
+              <select id="specialMenuSize">
+                <option value="S">S</option>
+                <option value="M" selected>M</option>
+                <option value="L">L</option>
+                <option value="1-Size">1-Size</option>
+                <option value="Special">Special</option>
+              </select>
+              <input type="number" id="specialMenuPrice" placeholder="Price" min="0" step="0.01" />
+              <input type="number" id="specialMenuLimit" placeholder="Limit" min="1" />
+            </div>
+            <button class="btn btn-soft btn-block" onclick="addSpecialMenuItem()">Add Special Item</button>
+            <div id="specialMenuItemsList" style="margin-top:10px;"></div>
           </div>
-          <button class="btn btn-soft btn-block" onclick="addSpecialMenuItem()">Add Special Item</button>
-          <div id="specialMenuItemsList" style="margin-top:10px;"></div>
         </div>
 
         <button class="btn btn-primary btn-block" onclick="switchOrderSubtab('order')">
-          Next: Add Customer Order
+          Continue to Add Order
         </button>
       </div>
 
-      <!-- Sub-tab B: New Customer Order -->
+      <!-- Sub-tab B: Add Customer Order (Displays Day's Menu + Search Bar) -->
       <div id="orders-form-panel" style="display:none;">
         <div class="card">
           <div class="card-title">
-            <span id="orderFormTitle">New Order</span>
+            <span id="orderFormTitle">New Customer Order</span>
             <button class="btn btn-soft btn-sm" id="cancelEditOrderBtn" style="display:none;" onclick="resetOrderForm()">Cancel</button>
           </div>
 
           <label>Customer Name *</label>
           <input type="text" id="custName" placeholder="Who is ordering?" />
 
-          <label>Items from Day's Menu</label>
+          <label>Today's Menu</label>
+          <div class="search-wrap">
+            <input type="search" id="orderMenuSearch" placeholder="Search today's menu..." oninput="renderOrderMenuList()" />
+            <button class="btn btn-soft btn-sm" id="clearOrderSearchBtn" style="display:none;" onclick="clearOrderMenuSearch()">Clear</button>
+          </div>
+
           <div id="orderMenuSelector" style="margin-bottom: 12px;"></div>
 
-          <div id="inlineSpecialWrapper" style="margin-bottom: 14px;">
-            <button type="button" class="btn btn-outline btn-sm btn-block" id="toggleSpecialBoxBtn" onclick="toggleInlineSpecialBox()">
-              + Add Custom Special Order Item
-            </button>
-            <div id="inlineSpecialBox" style="display:none; background: var(--bg); padding: 12px; border-radius: 12px; margin-top: 8px; border: 1px solid var(--border);">
-              <label>Custom Item Name</label>
-              <input type="text" id="inlineSpecialName" placeholder="Special item name" />
-              <div style="display:grid; grid-template-columns: 1fr 1fr 1fr; gap:8px;">
-                <select id="inlineSpecialSize">
-                  <option value="S">S</option>
-                  <option value="M" selected>M</option>
-                  <option value="L">L</option>
-                  <option value="1-Size">1-Size</option>
-                </select>
-                <input type="number" id="inlineSpecialPrice" placeholder="Price (¥)" min="0" step="any" />
-                <input type="number" id="inlineSpecialQty" placeholder="Qty" value="1" min="1" />
-              </div>
-              <button class="btn btn-soft btn-sm btn-block" onclick="addInlineSpecialToCart()">Attach to Order</button>
+          <div id="inlineSpecialSection" style="background: var(--bg); padding: 12px; border-radius: 10px; margin-bottom: 14px;">
+            <div class="section-label" style="margin-bottom:8px;">Special Order Item</div>
+            <input type="text" id="inlineSpecialName" placeholder="Custom item name" />
+            <div style="display:grid; grid-template-columns: 1fr 1fr 1fr; gap:8px;">
+              <select id="inlineSpecialSize">
+                <option value="S">S</option>
+                <option value="M" selected>M</option>
+                <option value="L">L</option>
+                <option value="1-Size">1-Size</option>
+                <option value="Custom">Custom</option>
+              </select>
+              <input type="number" id="inlineSpecialPrice" placeholder="Price" min="0" step="0.01" />
+              <input type="number" id="inlineSpecialQty" placeholder="Qty" value="1" min="1" />
             </div>
+            <button class="btn btn-soft btn-sm btn-block" onclick="addInlineSpecialToCart()">Attach Special Item</button>
             <div id="inlineSpecialCartList" style="margin-top:8px;"></div>
           </div>
 
           <div class="total-bar">
             <span style="font-weight:700;">Total</span>
-            <span id="liveOrderTotal" style="font-size:18px; font-weight:800; color:var(--primary-dark);">¥0</span>
+            <span id="liveOrderTotal" style="font-size:18px; font-weight:700; color:var(--primary);">$0.00</span>
           </div>
 
           <label>Address</label>
           <textarea id="custAddress" placeholder="Delivery address or Pickup"></textarea>
 
           <label>Important Notes</label>
-          <textarea id="custNotes" placeholder="Time, allergies, special instructions..."></textarea>
+          <textarea id="custNotes" placeholder="Time, allergies, special instructions"></textarea>
 
           <button class="btn btn-primary btn-block" id="saveOrderBtn" onclick="saveCustomerOrder()">Save Order</button>
         </div>
       </div>
     </section>
 
-    <!-- ==================== VIEW 3: MENU & BACKUP (SETTINGS) ==================== -->
+    <!-- ==================== VIEW 3: SETTINGS ==================== -->
     <section id="view-settings" class="view-section">
-      <!-- Add / Edit Menu Item -->
+      <!-- Add / Edit Item -->
       <div class="card">
         <div class="card-title">
           <span id="itemFormTitle">Add Menu Item</span>
@@ -1110,7 +1116,7 @@
         <label>Item Name *</label>
         <input type="text" id="newItemName" placeholder="e.g. Chocolate Cake" />
 
-        <label>Sizes & Prices (JPY ¥)</label>
+        <label>Size and Price</label>
         <div class="size-picker">
           <button type="button" class="size-toggle-btn" id="sizeBtn-S" onclick="toggleSizeOption('S')">S</button>
           <button type="button" class="size-toggle-btn active" id="sizeBtn-M" onclick="toggleSizeOption('M')">M</button>
@@ -1121,56 +1127,71 @@
         <div id="sizePricesContainer"></div>
 
         <button class="btn btn-primary btn-block" id="saveItemBtn" onclick="saveMenuItem()" style="margin-top:8px;">
-          Save Item
+          Add to Menu Log
         </button>
       </div>
 
-      <!-- Menu Log -->
+      <!-- Customize Log -->
       <div class="card">
         <div class="card-title">
           <span>Menu Log (A-Z)</span>
         </div>
+        <div class="search-wrap">
+          <input type="search" id="settingsLogSearch" placeholder="Search log..." oninput="renderSettingsMenuLog()" />
+        </div>
         <div id="settingsMenuLogList"></div>
       </div>
 
-      <!-- Backup & Cloud Sync -->
+      <!-- Data Safety & Cloud Auto-Backup -->
       <div class="card" id="dataSafetyCard">
         <div class="card-title">
-          <span>Backup & Data Safety</span>
+          <span>Data Backup and Sync</span>
         </div>
 
         <div class="status-box" id="backupStatusSummary">
           Checking storage...
         </div>
 
-        <p class="section-label">Quick Device Backup</p>
-        <div class="btn-row" style="margin-bottom: 8px;">
-          <button class="btn btn-primary btn-sm" onclick="shareOrDownloadBackup()">Save Backup File</button>
-          <button class="btn btn-soft btn-sm" onclick="document.getElementById('importFileInput').click()">Restore File</button>
-        </div>
-        <div class="btn-row" style="margin-bottom: 14px;">
-          <button class="btn btn-outline btn-sm" onclick="copyBackupText()">Copy Backup Text</button>
-          <button class="btn btn-outline btn-sm" onclick="openPasteBackupModal()">Paste Backup Text</button>
-        </div>
-        <input type="file" id="importFileInput" accept=".json,application/json" style="display:none;" onchange="importBackup(event)" />
-
-        <hr class="divider" />
-        <p class="section-label">Google Sheets Auto-Backup (Optional)</p>
-        <label>Web App Link</label>
+        <label>Google Sheets Auto-Backup Link (Optional)</label>
         <input type="url" id="cloudUrlInput" placeholder="https://script.google.com/macros/s/..." />
 
         <div class="switch-row">
           <div>
-            <div style="font-weight:700; font-size:14px;">Auto-save to Cloud</div>
-            <div style="font-size:12px; color:var(--text-muted);">Syncs automatically when online</div>
+            <div style="font-weight:600; font-size:14px;">Auto-Sync Changes</div>
+            <div style="font-size:12px; color:var(--text-muted);">Automatically backs up to Google Sheets when online</div>
           </div>
           <input type="checkbox" class="check-box" id="autoSyncToggle" onchange="saveCloudSettings()" />
         </div>
 
-        <div class="btn-row">
-          <button class="btn btn-soft btn-sm" onclick="pushToCloud(false)">Save to Cloud Now</button>
-          <button class="btn btn-outline btn-sm" onclick="restoreFromCloud()">Load from Cloud</button>
+        <div class="btn-row" style="margin-bottom: 14px;">
+          <button class="btn btn-primary btn-sm" onclick="pushToCloud(false)">Save to Cloud</button>
+          <button class="btn btn-soft btn-sm" onclick="restoreFromCloud()">Load from Cloud</button>
         </div>
+
+        <div style="border-top: 1px solid var(--border); padding-top: 12px;">
+          <label>File or Text Backup</label>
+          <div class="btn-row" style="margin-bottom: 8px;">
+            <button class="btn btn-soft btn-sm" onclick="shareOrDownloadBackup()">Save Backup File</button>
+            <button class="btn btn-soft btn-sm" onclick="document.getElementById('importFileInput').click()">Restore File</button>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-soft btn-sm" onclick="copyBackupText()">Copy Backup Text</button>
+            <button class="btn btn-soft btn-sm" onclick="openPasteBackupModal()">Paste Backup Text</button>
+          </div>
+          <input type="file" id="importFileInput" accept=".json,application/json" style="display:none;" onchange="importBackup(event)" />
+        </div>
+      </div>
+
+      <!-- Currency -->
+      <div class="card">
+        <div class="card-title">Currency</div>
+        <select id="currencySelect" onchange="changeCurrency(this.value)" style="margin-bottom:0;">
+          <option value="$">$ (Dollar)</option>
+          <option value="₱">₱ (Peso)</option>
+          <option value="¥">¥ (Yen)</option>
+          <option value="€">€ (Euro)</option>
+          <option value="£">£ (Pound)</option>
+        </select>
       </div>
     </section>
 
@@ -1185,11 +1206,13 @@
       <button class="btn btn-soft btn-sm" onclick="closeModal('memoModal')">Close</button>
     </div>
     <textarea id="memoPreviewText" rows="12" readonly style="font-size:13px; background:var(--bg);"></textarea>
-    <button class="btn btn-primary btn-block" onclick="copyFromMemoModal()">Copy to Clipboard</button>
+    <div class="btn-row">
+      <button class="btn btn-primary" onclick="copyFromMemoModal()">Copy Text</button>
+    </div>
   </div>
 </div>
 
-<!-- Paste Backup Modal -->
+<!-- Paste Backup Text Modal -->
 <div class="modal-overlay" id="pasteBackupModal">
   <div class="modal-card">
     <div class="card-title">
@@ -1197,8 +1220,10 @@
       <button class="btn btn-soft btn-sm" onclick="closeModal('pasteBackupModal')">Close</button>
     </div>
     <label>Paste your saved backup text:</label>
-    <textarea id="pasteBackupInput" rows="7" placeholder='{"currency":"¥","menuLog":...}'></textarea>
-    <button class="btn btn-primary btn-block" onclick="restoreFromPastedText()">Restore Data</button>
+    <textarea id="pasteBackupInput" rows="7" placeholder='{"currency":"$","menuLog":...}'></textarea>
+    <div class="btn-row">
+      <button class="btn btn-primary" onclick="restoreFromPastedText()">Restore Data</button>
+    </div>
   </div>
 </div>
 
@@ -1209,7 +1234,6 @@
   const CLOUD_CFG_KEY = 'laguna_cloud_cfg_v1';
   const IDB_NAME = 'LagunaOrdersDB';
   const IDB_STORE = 'backupStore';
-  const SIZE_ORDER = ['S', 'M', 'L', '1-Size'];
 
   let appData = loadDataSync();
   let cloudCfg = loadCloudCfg();
@@ -1224,34 +1248,18 @@
   let calMonth = todayDate.getMonth();
   let selectedDate = getTodayStr();
 
+  // Form states
   let editingItemId = null;
-  let activeSizes = { S: false, M: true, L: false, '1-Size': false };
-  let sizePrices = { S: '', M: '', L: '', '1-Size': '' };
+  let activeSizes = { 'S': false, 'M': true, 'L': false, '1-Size': false };
+  let sizePrices = { 'S': '', 'M': '', 'L': '', '1-Size': '' };
 
   let editingOrderId = null;
   let orderCartQty = {};
   let inlineSpecialCart = [];
 
-  function displaySize(sz) {
-    return sz === 'Regular' ? '1-Size' : (sz || '1-Size');
-  }
-
-  function sortSizesList(sizesArr, keyFn = x => x) {
-    return [...sizesArr].sort((a, b) => {
-      const sa = displaySize(keyFn(a));
-      const sb = displaySize(keyFn(b));
-      const ia = SIZE_ORDER.indexOf(sa);
-      const ib = SIZE_ORDER.indexOf(sb);
-      if (ia !== -1 && ib !== -1) return ia - ib;
-      if (ia !== -1) return -1;
-      if (ib !== -1) return 1;
-      return sa.localeCompare(sb);
-    });
-  }
-
   // ---------------- STORAGE & DATA SAFETY ----------------
   function emptyAppData() {
-    return { currency: '¥', menuLog: [], dailyMenus: {}, orders: [], updatedAt: 0 };
+    return { currency: '$', menuLog: [], dailyMenus: {}, orders: [], updatedAt: 0 };
   }
 
   function isAppDataEmpty(d) {
@@ -1267,7 +1275,7 @@
       if (raw) {
         const parsed = JSON.parse(raw);
         return {
-          currency: '¥',
+          currency: parsed.currency || '$',
           menuLog: Array.isArray(parsed.menuLog) ? parsed.menuLog : [],
           dailyMenus: parsed.dailyMenus || {},
           orders: Array.isArray(parsed.orders) ? parsed.orders : [],
@@ -1295,7 +1303,9 @@
   }
 
   function saveCloudCfgObj() {
-    try { localStorage.setItem(CLOUD_CFG_KEY, JSON.stringify(cloudCfg)); } catch (e) {}
+    try {
+      localStorage.setItem(CLOUD_CFG_KEY, JSON.stringify(cloudCfg));
+    } catch (e) {}
     idbSet('cloudCfg', cloudCfg);
     updateCloudHeaderBadge();
     updateBackupReminderBanner();
@@ -1354,10 +1364,10 @@
 
     const idbData = await idbGet('appData');
     if (isAppDataEmpty(appData) && idbData && !isAppDataEmpty(idbData)) {
-      appData = { ...idbData, currency: '¥' };
+      appData = idbData;
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appData)); } catch (e) {}
       renderCalendarView();
-      showToast('Recovered data from device backup');
+      showToast('Data recovered from device storage');
     } else if (!isAppDataEmpty(appData)) {
       await idbSet('appData', appData);
     }
@@ -1368,12 +1378,11 @@
   }
 
   function saveData() {
-    appData.currency = '¥';
     appData.updatedAt = Date.now();
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
     } catch (e) {
-      showToast('Device storage full. Save a backup file.');
+      showToast('Device storage full. Please save a backup.');
     }
     idbSet('appData', appData);
     updateBackupReminderBanner();
@@ -1407,7 +1416,7 @@
     }
 
     if (!cloudCfg.url) {
-      if (!silent) showToast('Enter your Google Sheets Web App link first');
+      if (!silent) showToast('Enter your Google Sheets link first');
       return;
     }
 
@@ -1432,7 +1441,7 @@
     } catch (err) {
       cloudSyncState = 'error';
       updateCloudHeaderBadge();
-      if (!silent) showToast('Cloud sync failed. Check your link.');
+      if (!silent) showToast('Cloud sync failed. Check link or connection.');
     }
     if (currentView === 'settings') renderBackupStatus();
   }
@@ -1443,10 +1452,10 @@
       cloudCfg.url = urlField.value.trim();
       saveCloudCfgObj();
     }
-    if (!cloudCfg.url) return showToast('Enter your Google Sheets Web App link first');
+    if (!cloudCfg.url) return showToast('Enter your Google Sheets link first');
 
     if (!isAppDataEmpty(appData)) {
-      if (!confirm('Load data from Google Cloud? This replaces what is currently on this phone.')) return;
+      if (!confirm('Load data from Google Cloud? This will replace what is currently on this device.')) return;
     }
 
     cloudSyncState = 'syncing';
@@ -1458,13 +1467,13 @@
       if (data && data.empty) {
         cloudSyncState = 'idle';
         updateCloudHeaderBadge();
-        return showToast('Google Sheet backup is empty');
+        return showToast('Cloud backup is empty');
       }
       if (!data || !Array.isArray(data.menuLog) || !Array.isArray(data.orders)) {
         throw new Error('Invalid cloud data');
       }
       appData = {
-        currency: '¥',
+        currency: data.currency || '$',
         menuLog: data.menuLog,
         dailyMenus: data.dailyMenus || {},
         orders: data.orders,
@@ -1477,7 +1486,7 @@
       saveCloudCfgObj();
       renderSettingsView();
       renderCalendarView();
-      showToast('Loaded from Google Cloud');
+      showToast('Data loaded from Cloud');
     } catch (err) {
       cloudSyncState = 'error';
       updateCloudHeaderBadge();
@@ -1487,14 +1496,22 @@
 
   function updateCloudHeaderBadge() {
     const badge = document.getElementById('headerCloudBadge');
+    badge.className = 'status-pill';
     if (!cloudCfg.url) {
       badge.textContent = 'Local';
       return;
     }
-    if (cloudSyncState === 'syncing') badge.textContent = 'Syncing...';
-    else if (cloudSyncState === 'error') badge.textContent = 'Sync Error';
-    else if (cloudSyncState === 'synced' || cloudCfg.lastCloudSyncAt) badge.textContent = 'Cloud Synced';
-    else badge.textContent = 'Cloud Ready';
+    if (cloudSyncState === 'syncing') {
+      badge.textContent = 'Syncing...';
+    } else if (cloudSyncState === 'error') {
+      badge.textContent = 'Sync Error';
+      badge.classList.add('error');
+    } else if (cloudSyncState === 'synced' || cloudCfg.lastCloudSyncAt) {
+      badge.textContent = 'Synced';
+      badge.classList.add('synced');
+    } else {
+      badge.textContent = 'Cloud Ready';
+    }
   }
 
   function updateBackupReminderBanner() {
@@ -1520,9 +1537,9 @@
     const lastCloud = cloudCfg.lastCloudSyncAt ? new Date(cloudCfg.lastCloudSyncAt).toLocaleString() : 'Never';
 
     document.getElementById('backupStatusSummary').innerHTML = `
-      <div><strong>Device Storage:</strong> Protected (Dual Saved)</div>
-      <div><strong>Last File/Text Backup:</strong> ${esc(lastFile)}</div>
-      <div><strong>Last Cloud Sync:</strong> ${esc(lastCloud)}</div>
+      <div><strong>Device storage:</strong> Active</div>
+      <div><strong>Last file/text backup:</strong> ${esc(lastFile)}</div>
+      <div><strong>Last cloud sync:</strong> ${esc(lastCloud)}</div>
     `;
   }
 
@@ -1606,7 +1623,7 @@
         return showToast('Invalid backup data');
       }
       appData = {
-        currency: '¥',
+        currency: imported.currency || '$',
         menuLog: imported.menuLog,
         dailyMenus: imported.dailyMenus || {},
         orders: imported.orders,
@@ -1615,112 +1632,33 @@
       saveData();
       renderSettingsView();
       renderCalendarView();
-      showToast('Data restored');
+      showToast('Backup restored');
     } catch (err) {
       showToast('Could not read backup data');
     }
   }
 
-  // ---------------- SHARE DAILY ORDER TO MEMO (NO EMOJIS) ----------------
-  function buildDailyOrderMemoText(dateStr) {
-    const dayOrders = appData.orders.filter(o => o.date === dateStr);
-    if (dayOrders.length === 0) return null;
-
-    const groups = {};
-    let totalRevenue = 0;
-
-    dayOrders.forEach(order => {
-      order.items.forEach(item => {
-        const sizeLabel = displaySize(item.size);
-        const groupKey = `${item.name}__${item.isSpecial ? 'sp' : 'reg'}`;
-        if (!groups[groupKey]) {
-          groups[groupKey] = { name: item.name, isSpecial: !!item.isSpecial, sizes: {} };
-        }
-        groups[groupKey].sizes[sizeLabel] = (groups[groupKey].sizes[sizeLabel] || 0) + (Number(item.qty) || 0);
-        totalRevenue += (Number(item.price) || 0) * (Number(item.qty) || 0);
-      });
-    });
-
-    const sortedGroups = Object.values(groups).sort((a, b) => a.name.localeCompare(b.name));
-    const lines = [];
-    lines.push(`LAGUNA - ${formatPrettyDate(dateStr)}`);
-    lines.push('--------------------------------');
-    lines.push('ITEMS TO MAKE:');
-    sortedGroups.forEach(g => {
-      const orderedSizes = sortSizesList(Object.keys(g.sizes));
-      orderedSizes.forEach(sz => {
-        lines.push(`- ${g.name} (${sz})${g.isSpecial ? ' [Special]' : ''} x ${g.sizes[sz]}`);
-      });
-    });
-    lines.push('');
-    lines.push(`CUSTOMER ORDERS (${dayOrders.length}):`);
-    dayOrders.forEach((order, idx) => {
-      const orderTotal = order.items.reduce((s, i) => s + (Number(i.price) * Number(i.qty)), 0);
-      const status = order.done ? ' [Done]' : ' [Pending]';
-      lines.push(`${idx + 1}. ${order.customerName}${status}`);
-      order.items.forEach(i => {
-        lines.push(`   ${i.qty} x ${i.name} (${displaySize(i.size)})${i.isSpecial ? ' [Special]' : ''} - ${formatMoney(i.price * i.qty)}`);
-      });
-      if (order.address) lines.push(`   Address: ${order.address}`);
-      if (order.notes) lines.push(`   Notes: ${order.notes}`);
-      lines.push(`   Order Total: ${formatMoney(orderTotal)}`);
-      lines.push('');
-    });
-    lines.push(`Daily Total: ${formatMoney(totalRevenue)}`);
-
-    return lines.join('\n');
-  }
-
-  async function shareDailyOrderToMemo() {
-    const text = buildDailyOrderMemoText(selectedDate);
-    if (!text) return showToast('No orders on this date yet');
-
-    if (navigator.share) {
-      try {
-        await navigator.share({
-          title: `LAGUNA Orders - ${formatPrettyDate(selectedDate)}`,
-          text: text
-        });
-        return;
-      } catch (err) {
-        if (err && err.name === 'AbortError') return;
-      }
-    }
-
-    document.getElementById('memoPreviewText').value = text;
-    document.getElementById('memoModal').classList.add('open');
-  }
-
-  async function copyDailyOrderText() {
-    const text = buildDailyOrderMemoText(selectedDate);
-    if (!text) return showToast('No orders on this date yet');
-    try {
-      await navigator.clipboard.writeText(text);
-      showToast('Copied. Ready to paste into Memo.');
-    } catch (e) {
-      document.getElementById('memoPreviewText').value = text;
-      document.getElementById('memoModal').classList.add('open');
-    }
-  }
-
-  async function copyFromMemoModal() {
-    const text = document.getElementById('memoPreviewText').value;
-    try {
-      await navigator.clipboard.writeText(text);
-      showToast('Copied to clipboard');
-      closeModal('memoModal');
-    } catch (e) {
-      document.getElementById('memoPreviewText').select();
-      document.execCommand('copy');
-      showToast('Copied');
-    }
-  }
-
-  function closeModal(id) {
-    document.getElementById(id).classList.remove('open');
-  }
-
   // ---------------- HELPERS ----------------
+  function displaySize(sz) {
+    if (!sz || sz === 'Regular') return '1-Size';
+    return sz;
+  }
+
+  function sizeRank(sz) {
+    const d = displaySize(sz);
+    const order = { 'S': 1, 'M': 2, 'L': 3, '1-Size': 4 };
+    return order[d] || 99;
+  }
+
+  function sortVariants(variants) {
+    return [...variants].sort((a, b) => {
+      const ra = sizeRank(a.size);
+      const rb = sizeRank(b.size);
+      if (ra !== rb) return ra - rb;
+      return displaySize(a.size).localeCompare(displaySize(b.size));
+    });
+  }
+
   function getTodayStr() {
     const d = new Date();
     return formatDateStr(d.getFullYear(), d.getMonth(), d.getDate());
@@ -1740,7 +1678,7 @@
 
   function formatMoney(val) {
     const num = Number(val) || 0;
-    return `¥${num.toLocaleString('ja-JP', { minimumFractionDigits: 0, maximumFractionDigits: 2 })}`;
+    return `${appData.currency}${num.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
   }
 
   function esc(str) {
@@ -1761,7 +1699,7 @@
     el.textContent = msg;
     el.classList.add('show');
     clearTimeout(window._toastTimer);
-    window._toastTimer = setTimeout(() => el.classList.remove('show'), 2500);
+    window._toastTimer = setTimeout(() => el.classList.remove('show'), 2300);
   }
 
   function getSortedMenuLog() {
@@ -1787,6 +1725,126 @@
     return appData.dailyMenus[dateStr];
   }
 
+  // ---------------- SHARE TO MEMO (EMOJI-FREE) ----------------
+  function getGroupedProductionTotals(dayOrders) {
+    const groups = {};
+    dayOrders.forEach(order => {
+      order.items.forEach(item => {
+        const sz = displaySize(item.size);
+        const key = `${item.name}__${item.isSpecial ? 'sp' : 'reg'}`;
+        if (!groups[key]) {
+          groups[key] = {
+            name: item.name,
+            isSpecial: !!item.isSpecial,
+            sizes: {}
+          };
+        }
+        groups[key].sizes[sz] = (groups[key].sizes[sz] || 0) + (Number(item.qty) || 0);
+      });
+    });
+
+    return Object.values(groups)
+      .sort((a, b) => a.name.localeCompare(b.name))
+      .map(g => {
+        const sortedSizes = Object.entries(g.sizes).sort((a, b) => {
+          const ra = sizeRank(a[0]);
+          const rb = sizeRank(b[0]);
+          if (ra !== rb) return ra - rb;
+          return a[0].localeCompare(b[0]);
+        });
+        return { ...g, sortedSizes };
+      });
+  }
+
+  function buildDailyOrderMemoText(dateStr) {
+    const dayOrders = appData.orders.filter(o => o.date === dateStr);
+    if (dayOrders.length === 0) return null;
+
+    const grouped = getGroupedProductionTotals(dayOrders);
+    let totalRevenue = 0;
+    dayOrders.forEach(o => {
+      o.items.forEach(it => {
+        totalRevenue += (Number(it.price) || 0) * (Number(it.qty) || 0);
+      });
+    });
+
+    const lines = [];
+    lines.push(`LAGUNA - ${formatPrettyDate(dateStr)}`);
+    lines.push('--------------------------');
+    lines.push('ITEMS TO MAKE');
+    grouped.forEach(g => {
+      lines.push(`${g.name}${g.isSpecial ? ' [Special]' : ''}`);
+      g.sortedSizes.forEach(([sz, qty]) => {
+        lines.push(`  ${sz}: ${qty}`);
+      });
+    });
+    lines.push('');
+    lines.push(`CUSTOMER ORDERS (${dayOrders.length})`);
+    dayOrders.forEach((order, idx) => {
+      const orderTotal = order.items.reduce((s, i) => s + (Number(i.price) * Number(i.qty)), 0);
+      const status = order.done ? ' [Done]' : ' [Pending]';
+      lines.push(`${idx + 1}. ${order.customerName} - ${formatMoney(orderTotal)}${status}`);
+      order.items.forEach(i => {
+        lines.push(`   ${i.qty}x ${i.name} (${displaySize(i.size)})${i.isSpecial ? ' [Special]' : ''}`);
+      });
+      if (order.address) lines.push(`   Address: ${order.address}`);
+      if (order.notes) lines.push(`   Notes: ${order.notes}`);
+      lines.push('');
+    });
+    lines.push(`Daily Total: ${formatMoney(totalRevenue)}`);
+
+    return lines.join('\n');
+  }
+
+  async function shareDailyOrderToMemo() {
+    const text = buildDailyOrderMemoText(selectedDate);
+    if (!text) return showToast('No orders on this date to share');
+
+    if (navigator.share) {
+      try {
+        await navigator.share({
+          title: `LAGUNA - ${formatPrettyDate(selectedDate)}`,
+          text: text
+        });
+        return;
+      } catch (err) {
+        if (err && err.name === 'AbortError') return;
+      }
+    }
+
+    document.getElementById('memoPreviewText').value = text;
+    document.getElementById('memoModal').classList.add('open');
+  }
+
+  async function copyDailyOrderText() {
+    const text = buildDailyOrderMemoText(selectedDate);
+    if (!text) return showToast('No orders on this date to copy');
+    try {
+      await navigator.clipboard.writeText(text);
+      showToast('Copied. Paste into your Memo.');
+    } catch (e) {
+      document.getElementById('memoPreviewText').value = text;
+      document.getElementById('memoModal').classList.add('open');
+    }
+  }
+
+  async function copyFromMemoModal() {
+    const text = document.getElementById('memoPreviewText').value;
+    try {
+      await navigator.clipboard.writeText(text);
+      showToast('Copied to clipboard');
+      closeModal('memoModal');
+    } catch (e) {
+      document.getElementById('memoPreviewText').select();
+      document.execCommand('copy');
+      showToast('Copied');
+    }
+  }
+
+  function closeModal(id) {
+    document.getElementById(id).classList.remove('open');
+  }
+
   // ---------------- NAVIGATION ----------------
   function toggleDrawer(open) {
     document.getElementById('sideDrawer').classList.toggle('open', open);
@@ -1805,8 +1863,8 @@
 
     const titles = {
       calendar: 'Calendar',
-      orders: 'Take Orders',
-      settings: 'Menu & Backup'
+      orders: 'Orders',
+      settings: 'Settings'
     };
     document.getElementById('headerSubtitle').textContent = titles[view];
 
@@ -1894,60 +1952,36 @@
     document.getElementById('selectedDateHeading').textContent = formatPrettyDate(selectedDate);
     const dayOrders = appData.orders.filter(o => o.date === selectedDate);
 
-    const groups = {};
+    const grouped = getGroupedProductionTotals(dayOrders);
     let totalRevenue = 0;
-
-    dayOrders.forEach(order => {
-      order.items.forEach(item => {
-        const sizeLabel = displaySize(item.size);
-        const groupKey = `${item.name}__${item.isSpecial ? 'sp' : 'reg'}`;
-        if (!groups[groupKey]) {
-          groups[groupKey] = {
-            name: item.name,
-            isSpecial: !!item.isSpecial,
-            sizes: {},
-            totalQty: 0
-          };
-        }
-        const qty = Number(item.qty) || 0;
-        groups[groupKey].sizes[sizeLabel] = (groups[groupKey].sizes[sizeLabel] || 0) + qty;
-        groups[groupKey].totalQty += qty;
-        totalRevenue += (Number(item.price) || 0) * qty;
+    dayOrders.forEach(o => {
+      o.items.forEach(it => {
+        totalRevenue += (Number(it.price) || 0) * (Number(it.qty) || 0);
       });
     });
 
     const summaryEl = document.getElementById('productionSummary');
-    const sortedGroups = Object.values(groups).sort((a, b) => a.name.localeCompare(b.name));
-
-    if (sortedGroups.length === 0) {
+    if (grouped.length === 0) {
       summaryEl.innerHTML = '<div class="empty-msg">No items ordered for this date yet.</div>';
     } else {
-      summaryEl.innerHTML = sortedGroups.map(g => {
-        const orderedSizes = sortSizesList(Object.keys(g.sizes));
-        return `
-          <div class="prep-group">
-            <div class="prep-group-top">
-              <div class="prep-item-name">
-                ${esc(g.name)}
-                ${g.isSpecial ? '<span class="special-badge">Special</span>' : ''}
-              </div>
-              <div class="prep-total-muted">${g.totalQty} total</div>
-            </div>
-            <div class="prep-sizes-wrap">
-              ${orderedSizes.map(sz => `
-                <div class="prep-size-chip">
-                  <span class="prep-size-count">${g.sizes[sz]}</span>
-                  <span class="prep-size-label">${esc(sz)}</span>
-                </div>
-              `).join('')}
-            </div>
+      summaryEl.innerHTML = grouped.map(g => `
+        <div class="prod-group">
+          <div class="prod-group-header">
+            <span>${esc(g.name)}</span>
+            ${g.isSpecial ? '<span class="tag tag-special">Special</span>' : ''}
           </div>
-        `;
-      }).join('');
+          ${g.sortedSizes.map(([sz, qty]) => `
+            <div class="prod-size-row">
+              <span class="prod-size-label">${esc(sz)}</span>
+              <span class="prod-size-qty">${qty}</span>
+            </div>
+          `).join('')}
+        </div>
+      `).join('');
     }
 
     document.getElementById('dailyRevenueBadge').textContent =
-      dayOrders.length > 0 ? `${dayOrders.length} orders · ${formatMoney(totalRevenue)}` : '';
+      dayOrders.length > 0 ? `${dayOrders.length} order(s) | ${formatMoney(totalRevenue)}` : '';
 
     const ordersListEl = document.getElementById('dailyOrdersList');
     if (dayOrders.length === 0) {
@@ -1958,26 +1992,28 @@
         return `
           <div class="order-card ${order.done ? 'done' : ''}">
             <div class="order-card-top">
-              <div class="order-customer">${esc(order.customerName)}</div>
-              <button class="btn btn-sm ${order.done ? 'btn-soft' : 'btn-accent'}" onclick="toggleOrderDone('${order.id}')">
-                ${order.done ? 'Done' : 'Mark Done'}
+              <div>
+                <div class="order-customer">
+                  ${esc(order.customerName)}
+                  ${order.done ? '<span class="tag tag-done">Done</span>' : ''}
+                </div>
+                <div class="order-total">${formatMoney(orderTotal)}</div>
+              </div>
+              <button class="btn btn-sm ${order.done ? 'btn-soft' : 'btn-ok-soft'}" onclick="toggleOrderDone('${order.id}')">
+                ${order.done ? 'Undo' : 'Mark Done'}
               </button>
             </div>
             <ul class="order-items-list">
               ${order.items.map(i => `
                 <li>
-                  <strong>${i.qty} x</strong> ${esc(i.name)} <span class="size-badge">${esc(displaySize(i.size))}</span>
-                  ${i.isSpecial ? '<span class="special-badge">Special</span>' : ''}
-                  <span style="color:var(--text-muted); font-size:12px;">- ${formatMoney(i.price * i.qty)}</span>
+                  <strong>${i.qty}x</strong> ${esc(i.name)} <span class="tag">${esc(displaySize(i.size))}</span>
+                  ${i.isSpecial ? '<span class="tag tag-special">Special</span>' : ''}
+                  <span style="color:var(--text-muted); font-size:12px;">(${formatMoney(i.price * i.qty)})</span>
                 </li>
               `).join('')}
             </ul>
             ${order.address ? `<div class="order-meta"><strong>Address:</strong> ${esc(order.address)}</div>` : ''}
             ${order.notes ? `<div class="order-meta"><strong>Notes:</strong> ${esc(order.notes)}</div>` : ''}
-            <div class="order-card-total-row">
-              <span>Order Total</span>
-              <strong>${formatMoney(orderTotal)}</strong>
-            </div>
             <div class="btn-row" style="margin-top:10px;">
               <button class="btn btn-soft btn-sm" onclick="editOrder('${order.id}')">Edit</button>
               <button class="btn btn-danger-soft btn-sm" onclick="deleteOrder('${order.id}')">Delete</button>
@@ -2004,7 +2040,7 @@
     showToast('Order deleted');
   }
 
-  // ---------------- TAKE ORDERS VIEW ----------------
+  // ---------------- ORDERS VIEW ----------------
   function renderOrdersView() {
     document.getElementById('orderDatePicker').value = selectedDate;
     switchOrderSubtab(currentOrderSubtab, false);
@@ -2050,46 +2086,87 @@
     return count;
   }
 
+  function clearMenuSetupSearch() {
+    document.getElementById('menuSetupSearch').value = '';
+    renderDailyMenuSetup();
+  }
+
   function renderDailyMenuSetup() {
     const sortedItems = getSortedMenuLog();
     const dm = getDailyMenu(selectedDate);
     document.getElementById('allowSpecialToggle').checked = dm.allowSpecial;
 
-    const container = document.getElementById('dailyMenuChecklist');
+    const searchInput = document.getElementById('menuSetupSearch');
+    const query = (searchInput ? searchInput.value : '').trim().toLowerCase();
+    const clearBtn = document.getElementById('clearMenuSearchBtn');
+    if (clearBtn) clearBtn.style.display = query ? 'inline-flex' : 'none';
+
+    const resultsBox = document.getElementById('menuSearchResultsBox');
+    const selectedBox = document.getElementById('selectedDailyMenuList');
+
     if (sortedItems.length === 0) {
-      container.innerHTML = `
+      resultsBox.innerHTML = `
         <div class="empty-msg">
-          Your Menu Log is empty.<br><br>
-          <button class="btn btn-primary btn-sm" onclick="switchView('settings')">Add Items in Menu & Backup</button>
+          Menu log is empty.<br><br>
+          <button class="btn btn-soft btn-sm" onclick="switchView('settings')">Add Items in Settings</button>
         </div>
       `;
+    } else if (!query) {
+      resultsBox.innerHTML = '<div class="empty-msg" style="padding:10px 0;">Type in the search bar above to find and add items.</div>';
     } else {
-      let html = '';
-      sortedItems.forEach(item => {
-        const sortedVars = sortSizesList(item.variants, v => v.size);
-        sortedVars.forEach(v => {
-          const savedEntry = dm.items.find(x => x.variantId === v.id);
-          const isChecked = !!savedEntry;
-          const limitVal = savedEntry && savedEntry.limit ? savedEntry.limit : '';
-          const alreadyOrdered = getOrderedCountForVariant(selectedDate, v.id);
-
-          html += `
-            <div class="item-select-row">
-              <input type="checkbox" class="check-box" ${isChecked ? 'checked' : ''}
-                onchange="toggleDailyMenuItem('${v.id}', this.checked)" />
-              <div class="item-info">
-                <div class="item-title">${esc(item.name)} <span class="size-badge">${esc(displaySize(v.size))}</span></div>
-                <div class="item-sub">${formatMoney(v.price)} ${alreadyOrdered > 0 ? `· Ordered: ${alreadyOrdered}` : ''}</div>
+      const matches = sortedItems.filter(item => item.name.toLowerCase().includes(query));
+      if (matches.length === 0) {
+        resultsBox.innerHTML = '<div class="empty-msg">No matching items found.</div>';
+      } else {
+        let html = '';
+        matches.forEach(item => {
+          sortVariants(item.variants).forEach(v => {
+            const isAdded = !!dm.items.find(x => x.variantId === v.id);
+            html += `
+              <div class="item-select-row">
+                <div class="item-info">
+                  <div class="item-title">${esc(item.name)} <span class="tag">${esc(displaySize(v.size))}</span></div>
+                  <div class="item-sub">${formatMoney(v.price)}</div>
+                </div>
+                <button class="btn btn-sm ${isAdded ? 'btn-ok-soft' : 'btn-primary'}"
+                  onclick="toggleDailyMenuItem('${v.id}', ${!isAdded})">
+                  ${isAdded ? 'Added' : 'Add'}
+                </button>
               </div>
-              ${isChecked ? `
-                <input type="number" class="stock-input" min="1" placeholder="Any"
-                  value="${limitVal}" onchange="setDailyMenuLimit('${v.id}', this.value)" title="Max Quantity" />
-              ` : ''}
-            </div>
-          `;
+            `;
+          });
         });
+        resultsBox.innerHTML = html;
+      }
+    }
+
+    const selectedVariants = [];
+    sortedItems.forEach(item => {
+      sortVariants(item.variants).forEach(v => {
+        const savedEntry = dm.items.find(x => x.variantId === v.id);
+        if (savedEntry) {
+          selectedVariants.push({ item, v, limit: savedEntry.limit });
+        }
       });
-      container.innerHTML = html;
+    });
+
+    if (selectedVariants.length === 0) {
+      selectedBox.innerHTML = '<div class="empty-msg" style="padding:10px 0;">No items selected for this date yet.</div>';
+    } else {
+      selectedBox.innerHTML = selectedVariants.map(({ item, v, limit }) => {
+        const alreadyOrdered = getOrderedCountForVariant(selectedDate, v.id);
+        return `
+          <div class="item-select-row">
+            <div class="item-info">
+              <div class="item-title">${esc(item.name)} <span class="tag">${esc(displaySize(v.size))}</span></div>
+              <div class="item-sub">${formatMoney(v.price)}${alreadyOrdered > 0 ? ` | Ordered: ${alreadyOrdered}` : ''}</div>
+            </div>
+            <input type="number" class="stock-input" min="1" placeholder="No limit"
+              value="${limit || ''}" onchange="setDailyMenuLimit('${v.id}', this.value)" title="Daily limit" />
+            <button class="btn btn-danger-soft btn-sm" onclick="toggleDailyMenuItem('${v.id}', false)">Remove</button>
+          </div>
+        `;
+      }).join('');
     }
 
     const spList = document.getElementById('specialMenuItemsList');
@@ -2099,8 +2176,8 @@
       spList.innerHTML = dm.specialMenuItems.map(sp => `
         <div class="item-select-row">
           <div class="item-info">
-            <div class="item-title">${esc(sp.name)} <span class="size-badge">${esc(displaySize(sp.size))}</span> <span class="special-badge">Special</span></div>
-            <div class="item-sub">${formatMoney(sp.price)} ${sp.limit ? `· Max: ${sp.limit}` : ''}</div>
+            <div class="item-title">${esc(sp.name)} <span class="tag">${esc(displaySize(sp.size))}</span> <span class="tag tag-special">Special</span></div>
+            <div class="item-sub">${formatMoney(sp.price)}${sp.limit ? ` | Limit: ${sp.limit}` : ''}</div>
           </div>
           <button class="btn btn-danger-soft btn-sm" onclick="removeSpecialMenuItem('${sp.id}')">Remove</button>
         </div>
@@ -2143,7 +2220,7 @@
     const price = parseFloat(document.getElementById('specialMenuPrice').value);
     const limitRaw = parseInt(document.getElementById('specialMenuLimit').value, 10);
 
-    if (!name) return showToast('Enter an item name');
+    if (!name) return showToast('Enter a special item name');
     if (isNaN(price) || price < 0) return showToast('Enter a valid price');
 
     const dm = ensureDailyMenu(selectedDate);
@@ -2170,15 +2247,14 @@
     renderDailyMenuSetup();
   }
 
-  // ---------------- NEW ORDER FORM ----------------
+  // ---------------- CUSTOMER ORDER FORM ----------------
   function getMenuVariantsForDate(dateStr) {
     const dm = getDailyMenu(dateStr);
     const result = [];
 
     const sortedLog = getSortedMenuLog();
     sortedLog.forEach(item => {
-      const sortedVars = sortSizesList(item.variants, v => v.size);
-      sortedVars.forEach(v => {
+      sortVariants(item.variants).forEach(v => {
         const dmItem = dm.items.find(x => x.variantId === v.id);
         if (dmItem) {
           result.push({
@@ -2207,79 +2283,128 @@
     return result;
   }
 
-  function toggleInlineSpecialBox() {
-    const box = document.getElementById('inlineSpecialBox');
-    const isOpen = box.style.display === 'block';
-    box.style.display = isOpen ? 'none' : 'block';
-    document.getElementById('toggleSpecialBoxBtn').textContent = isOpen
-      ? '+ Add Custom Special Order Item'
-      : 'Hide Custom Special Order';
+  function clearOrderMenuSearch() {
+    document.getElementById('orderMenuSearch').value = '';
+    renderOrderMenuList();
   }
 
   function renderOrderForm() {
     const dm = getDailyMenu(selectedDate);
-    const menuOptions = getMenuVariantsForDate(selectedDate);
-
-    document.getElementById('orderFormTitle').textContent = editingOrderId ? 'Edit Order' : 'New Order';
+    document.getElementById('orderFormTitle').textContent = editingOrderId ? 'Edit Customer Order' : 'New Customer Order';
     document.getElementById('saveOrderBtn').textContent = editingOrderId ? 'Update Order' : 'Save Order';
     document.getElementById('cancelEditOrderBtn').style.display = editingOrderId ? 'inline-flex' : 'none';
-    document.getElementById('inlineSpecialWrapper').style.display = dm.allowSpecial ? 'block' : 'none';
+    document.getElementById('inlineSpecialSection').style.display = dm.allowSpecial ? 'block' : 'none';
+
+    renderOrderMenuList();
+    renderInlineSpecialCart();
+    updateLiveOrderTotal();
+  }
+
+  function renderOrderMenuList() {
+    const menuOptions = getMenuVariantsForDate(selectedDate);
+    const searchEl = document.getElementById('orderMenuSearch');
+    const query = (searchEl ? searchEl.value : '').trim().toLowerCase();
+    const clearBtn = document.getElementById('clearOrderSearchBtn');
+    if (clearBtn) clearBtn.style.display = query ? 'inline-flex' : 'none';
 
     const selectorEl = document.getElementById('orderMenuSelector');
     if (menuOptions.length === 0) {
       selectorEl.innerHTML = `
-        <div class="empty-msg" style="background:var(--bg); border-radius:10px; border:1px solid var(--border);">
-          No menu set for ${formatPrettyDate(selectedDate)} yet.<br><br>
-          <button class="btn btn-soft btn-sm" onclick="switchOrderSubtab('menu')">Set Day's Menu First</button>
+        <div class="empty-msg" style="background:var(--bg); border-radius:10px;">
+          No menu set for ${formatPrettyDate(selectedDate)}.<br><br>
+          <button class="btn btn-soft btn-sm" onclick="switchOrderSubtab('menu')">Set Day's Menu</button>
         </div>
       `;
-    } else {
-      selectorEl.innerHTML = menuOptions.map(opt => {
-        const qty = orderCartQty[opt.id] || 0;
-        const usedByOthers = getOrderedCountForVariant(selectedDate, opt.id, editingOrderId);
-        const totalWithThis = usedByOthers + qty;
-        const limitText = opt.limit
-          ? `<span class="${totalWithThis > opt.limit ? 'over-limit' : ''}">· Left: ${Math.max(0, opt.limit - totalWithThis)} / ${opt.limit}</span>`
-          : '';
-
-        return `
-          <div class="item-select-row">
-            <div class="item-info">
-              <div class="item-title">
-                ${esc(opt.name)} <span class="size-badge">${esc(opt.size)}</span>
-                ${opt.isSpecial ? '<span class="special-badge">Special</span>' : ''}
-              </div>
-              <div class="item-sub">${formatMoney(opt.price)} ${limitText}</div>
-            </div>
-            <div class="qty-stepper">
-              <button type="button" class="qty-btn" onclick="changeOrderQty('${opt.id}', -1)">-</button>
-              <span class="qty-val">${qty}</span>
-              <button type="button" class="qty-btn" onclick="changeOrderQty('${opt.id}', 1)">+</button>
-            </div>
-          </div>
-        `;
-      }).join('');
+      return;
     }
 
+    const filtered = query
+      ? menuOptions.filter(opt => opt.name.toLowerCase().includes(query) || opt.size.toLowerCase().includes(query))
+      : menuOptions;
+
+    if (filtered.length === 0) {
+      selectorEl.innerHTML = '<div class="empty-msg">No matching items on today\'s menu.</div>';
+      return;
+    }
+
+    selectorEl.innerHTML = filtered.map(opt => {
+      const qty = orderCartQty[opt.id] || 0;
+      const usedByOthers = getOrderedCountForVariant(selectedDate, opt.id, editingOrderId);
+      const totalWithThis = usedByOthers + qty;
+      const limitHtml = opt.limit
+        ? `<span id="qtyLeft-${opt.id}" class="${totalWithThis > opt.limit ? 'over-limit' : ''}"> | Left: ${Math.max(0, opt.limit - totalWithThis)}/${opt.limit}</span>`
+        : `<span id="qtyLeft-${opt.id}"></span>`;
+
+      return `
+        <div class="item-select-row">
+          <div class="item-info">
+            <div class="item-title">
+              ${esc(opt.name)} <span class="tag">${esc(opt.size)}</span>
+              ${opt.isSpecial ? '<span class="tag tag-special">Special</span>' : ''}
+            </div>
+            <div class="item-sub">${formatMoney(opt.price)}${limitHtml}</div>
+          </div>
+          <div class="qty-stepper">
+            <button type="button" class="qty-btn" onclick="stepOrderQty('${opt.id}', -1)">-</button>
+            <input type="number" class="qty-input" id="qtyInput-${opt.id}" min="0" inputmode="numeric"
+              value="${qty}" oninput="setOrderQtyDirect('${opt.id}', this.value)" onfocus="this.select()" />
+            <button type="button" class="qty-btn" onclick="stepOrderQty('${opt.id}', 1)">+</button>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function updateOrderRowLimitDisplay(variantId) {
+    const span = document.getElementById(`qtyLeft-${variantId}`);
+    if (!span) return;
+    const menuOptions = getMenuVariantsForDate(selectedDate);
+    const opt = menuOptions.find(o => o.id === variantId);
+    if (!opt || !opt.limit) {
+      span.innerHTML = '';
+      return;
+    }
+    const qty = orderCartQty[variantId] || 0;
+    const usedByOthers = getOrderedCountForVariant(selectedDate, variantId, editingOrderId);
+    const totalWithThis = usedByOthers + qty;
+    span.className = totalWithThis > opt.limit ? 'over-limit' : '';
+    span.textContent = ` | Left: ${Math.max(0, opt.limit - totalWithThis)}/${opt.limit}`;
+  }
+
+  function stepOrderQty(variantId, delta) {
+    const next = Math.max(0, (orderCartQty[variantId] || 0) + delta);
+    if (next <= 0) delete orderCartQty[variantId];
+    else orderCartQty[variantId] = next;
+
+    const inputEl = document.getElementById(`qtyInput-${variantId}`);
+    if (inputEl) inputEl.value = next;
+
+    updateOrderRowLimitDisplay(variantId);
+    updateLiveOrderTotal();
+  }
+
+  function setOrderQtyDirect(variantId, rawVal) {
+    const num = parseInt(rawVal, 10);
+    if (isNaN(num) || num <= 0) {
+      delete orderCartQty[variantId];
+    } else {
+      orderCartQty[variantId] = num;
+    }
+    updateOrderRowLimitDisplay(variantId);
+    updateLiveOrderTotal();
+  }
+
+  function renderInlineSpecialCart() {
     const spCartEl = document.getElementById('inlineSpecialCartList');
     spCartEl.innerHTML = inlineSpecialCart.map((sp, idx) => `
       <div class="item-select-row">
         <div class="item-info">
-          <div class="item-title">${sp.qty} x ${esc(sp.name)} <span class="size-badge">${esc(displaySize(sp.size))}</span> <span class="special-badge">Special</span></div>
+          <div class="item-title">${sp.qty}x ${esc(sp.name)} <span class="tag">${esc(displaySize(sp.size))}</span></div>
           <div class="item-sub">${formatMoney(sp.price)} each</div>
         </div>
         <button class="btn btn-danger-soft btn-sm" onclick="removeInlineSpecial(${idx})">Remove</button>
       </div>
     `).join('');
-
-    updateLiveOrderTotal();
-  }
-
-  function changeOrderQty(variantId, delta) {
-    const next = (orderCartQty[variantId] || 0) + delta;
-    if (next <= 0) delete orderCartQty[variantId];
-    else orderCartQty[variantId] = next;
-    renderOrderForm();
   }
 
   function addInlineSpecialToCart() {
@@ -2295,14 +2420,14 @@
     document.getElementById('inlineSpecialName').value = '';
     document.getElementById('inlineSpecialPrice').value = '';
     document.getElementById('inlineSpecialQty').value = '1';
-    document.getElementById('inlineSpecialBox').style.display = 'none';
-    document.getElementById('toggleSpecialBoxBtn').textContent = '+ Add Custom Special Order Item';
-    renderOrderForm();
+    renderInlineSpecialCart();
+    updateLiveOrderTotal();
   }
 
   function removeInlineSpecial(idx) {
     inlineSpecialCart.splice(idx, 1);
-    renderOrderForm();
+    renderInlineSpecialCart();
+    updateLiveOrderTotal();
   }
 
   function updateLiveOrderTotal() {
@@ -2353,7 +2478,7 @@
       });
     });
 
-    if (itemsToSave.length === 0) return showToast('Add at least 1 item');
+    if (itemsToSave.length === 0) return showToast('Add at least 1 item to the order');
 
     if (editingOrderId) {
       const idx = appData.orders.findIndex(o => o.id === editingOrderId);
@@ -2384,7 +2509,6 @@
 
     saveData();
     resetOrderForm();
-    renderOrderForm();
   }
 
   function editOrder(orderId) {
@@ -2432,13 +2556,13 @@
     document.getElementById('custName').value = '';
     document.getElementById('custAddress').value = '';
     document.getElementById('custNotes').value = '';
-    document.getElementById('inlineSpecialBox').style.display = 'none';
-    document.getElementById('toggleSpecialBoxBtn').textContent = '+ Add Custom Special Order Item';
+    document.getElementById('orderMenuSearch').value = '';
     if (rerender) renderOrderForm();
   }
 
-  // ---------------- MENU & BACKUP (SETTINGS) ----------------
+  // ---------------- SETTINGS VIEW ----------------
   function renderSettingsView() {
+    document.getElementById('currencySelect').value = appData.currency;
     renderSizePriceInputs();
     renderSettingsMenuLog();
     renderBackupStatus();
@@ -2450,12 +2574,13 @@
   }
 
   function renderSizePriceInputs() {
-    SIZE_ORDER.forEach(sz => {
+    const sizes = ['S', 'M', 'L', '1-Size'];
+    sizes.forEach(sz => {
       document.getElementById(`sizeBtn-${sz}`).classList.toggle('active', activeSizes[sz]);
     });
 
     const container = document.getElementById('sizePricesContainer');
-    const selected = SIZE_ORDER.filter(sz => activeSizes[sz]);
+    const selected = sizes.filter(sz => activeSizes[sz]);
 
     if (selected.length === 0) {
       container.innerHTML = '<div style="font-size:12px; color:var(--danger); margin-bottom:8px;">Select at least one size above.</div>';
@@ -2465,7 +2590,7 @@
     container.innerHTML = selected.map(sz => `
       <div class="size-price-row">
         <span>${sz}</span>
-        <input type="number" min="0" step="any" placeholder="Price (¥)"
+        <input type="number" min="0" step="0.01" placeholder="Price (${appData.currency})"
           value="${esc(sizePrices[sz])}"
           oninput="sizePrices['${sz}'] = this.value" />
       </div>
@@ -2476,7 +2601,7 @@
     const name = document.getElementById('newItemName').value.trim();
     if (!name) return showToast('Enter an item name');
 
-    const sizes = SIZE_ORDER.filter(sz => activeSizes[sz]);
+    const sizes = ['S', 'M', 'L', '1-Size'].filter(sz => activeSizes[sz]);
     if (sizes.length === 0) return showToast('Select at least one size');
 
     const existingItem = editingItemId ? appData.menuLog.find(i => i.id === editingItemId) : null;
@@ -2487,9 +2612,7 @@
       if (isNaN(price) || price < 0) {
         return showToast(`Enter a valid price for ${sz}`);
       }
-      const oldVar = existingItem
-        ? existingItem.variants.find(v => displaySize(v.size) === sz)
-        : null;
+      const oldVar = existingItem ? existingItem.variants.find(v => displaySize(v.size) === sz) : null;
       variants.push({
         id: oldVar ? oldVar.id : uid('var'),
         size: sz,
@@ -2507,7 +2630,7 @@
         name,
         variants
       });
-      showToast('Item saved');
+      showToast('Item added to log');
     }
 
     saveData();
@@ -2525,14 +2648,15 @@
     document.getElementById('saveItemBtn').textContent = 'Update Item';
     document.getElementById('cancelItemEditBtn').style.display = 'inline-flex';
 
-    activeSizes = { S: false, M: false, L: false, '1-Size': false };
-    sizePrices = { S: '', M: '', L: '', '1-Size': '' };
+    activeSizes = { 'S': false, 'M': false, 'L': false, '1-Size': false };
+    sizePrices = { 'S': '', 'M': '', 'L': '', '1-Size': '' };
 
     item.variants.forEach(v => {
-      const sz = displaySize(v.size);
-      const key = SIZE_ORDER.includes(sz) ? sz : '1-Size';
-      activeSizes[key] = true;
-      sizePrices[key] = String(v.price);
+      const key = displaySize(v.size);
+      if (activeSizes.hasOwnProperty(key)) {
+        activeSizes[key] = true;
+        sizePrices[key] = String(v.price);
+      }
     });
 
     renderSizePriceInputs();
@@ -2540,7 +2664,7 @@
   }
 
   function deleteMenuItem(itemId) {
-    if (!confirm('Remove this item from the Menu Log?')) return;
+    if (!confirm('Remove this item from the menu log?')) return;
     const item = appData.menuLog.find(i => i.id === itemId);
     if (item) {
       const varIds = new Set(item.variants.map(v => v.id));
@@ -2559,39 +2683,48 @@
     editingItemId = null;
     document.getElementById('newItemName').value = '';
     document.getElementById('itemFormTitle').textContent = 'Add Menu Item';
-    document.getElementById('saveItemBtn').textContent = 'Save Item';
+    document.getElementById('saveItemBtn').textContent = 'Add to Menu Log';
     document.getElementById('cancelItemEditBtn').style.display = 'none';
-    activeSizes = { S: false, M: true, L: false, '1-Size': false };
-    sizePrices = { S: '', M: '', L: '', '1-Size': '' };
+    activeSizes = { 'S': false, 'M': true, 'L': false, '1-Size': false };
+    sizePrices = { 'S': '', 'M': '', 'L': '', '1-Size': '' };
     renderSizePriceInputs();
   }
 
   function renderSettingsMenuLog() {
-    const sorted = getSortedMenuLog();
+    const query = (document.getElementById('settingsLogSearch').value || '').trim().toLowerCase();
+    const sorted = getSortedMenuLog().filter(i => !query || i.name.toLowerCase().includes(query));
     const listEl = document.getElementById('settingsMenuLogList');
 
+    if (appData.menuLog.length === 0) {
+      listEl.innerHTML = '<div class="empty-msg">No items in your log yet.</div>';
+      return;
+    }
     if (sorted.length === 0) {
-      listEl.innerHTML = '<div class="empty-msg">No items in your log yet. Add your first item above.</div>';
+      listEl.innerHTML = '<div class="empty-msg">No matching items.</div>';
       return;
     }
 
-    listEl.innerHTML = sorted.map(item => {
-      const sortedVars = sortSizesList(item.variants, v => v.size);
-      return `
-        <div class="item-select-row">
-          <div class="item-info">
-            <div class="item-title">${esc(item.name)}</div>
-            <div class="item-sub">
-              ${sortedVars.map(v => `<span class="size-badge">${esc(displaySize(v.size))}: ${formatMoney(v.price)}</span>`).join(' ')}
-            </div>
-          </div>
-          <div style="display:flex; gap:6px;">
-            <button class="btn btn-soft btn-sm" onclick="editMenuItem('${item.id}')">Edit</button>
-            <button class="btn btn-danger-soft btn-sm" onclick="deleteMenuItem('${item.id}')">Delete</button>
+    listEl.innerHTML = sorted.map(item => `
+      <div class="item-select-row">
+        <div class="item-info">
+          <div class="item-title">${esc(item.name)}</div>
+          <div class="item-sub">
+            ${sortVariants(item.variants).map(v => `<span class="tag">${esc(displaySize(v.size))}: ${formatMoney(v.price)}</span>`).join(' ')}
           </div>
         </div>
-      `;
-    }).join('');
+        <div style="display:flex; gap:6px;">
+          <button class="btn btn-soft btn-sm" onclick="editMenuItem('${item.id}')">Edit</button>
+          <button class="btn btn-danger-soft btn-sm" onclick="deleteMenuItem('${item.id}')">Delete</button>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function changeCurrency(val) {
+    appData.currency = val;
+    saveData();
+    renderSettingsView();
+    showToast(`Currency set to ${val}`);
   }
 
   // Init
