@@ -1,0 +1,2609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="theme-color" content="#C21875" />
+  <title>LAGUNA</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23C21875'/><text x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-size='50' font-family='sans-serif' font-weight='700'>L</text></svg>">
+  <style>
+    :root {
+      --bg: #FDF7FA;
+      --surface: #FFFFFF;
+      --surface-soft: #F9EAF2;
+      --primary: #C21875;
+      --primary-dark: #931158;
+      --primary-light: #FCE7F3;
+      --accent: #7A144D;
+      --accent-light: #F6DCEB;
+      --text: #27131D;
+      --text-muted: #7C5C6C;
+      --border: #EED7E4;
+      --danger: #BE123C;
+      --danger-light: #FFE4EA;
+      --warn-bg: #FDF0F6;
+      --warn-border: #F2BBD6;
+      --shadow: 0 2px 12px rgba(147, 17, 88, 0.05);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: #F2E4EC;
+      color: var(--text);
+      line-height: 1.45;
+    }
+
+    .app-shell {
+      max-width: 480px;
+      min-height: 100vh;
+      margin: 0 auto;
+      background: var(--bg);
+      position: relative;
+      box-shadow: 0 0 32px rgba(122, 20, 77, 0.09);
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--primary);
+      color: #FFFFFF;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .icon-btn {
+      background: rgba(255, 255, 255, 0.16);
+      border: none;
+      color: #FFFFFF;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .header-titles {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .brand-name {
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      margin: 0;
+    }
+
+    .view-subtitle {
+      font-size: 11px;
+      opacity: 0.88;
+      margin: 0;
+    }
+
+    .status-pill {
+      background: rgba(255, 255, 255, 0.18);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 20px;
+      padding: 5px 11px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Side Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(39, 19, 29, 0.42);
+      z-index: 50;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+    }
+
+    .drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .side-drawer {
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 268px;
+      max-width: 80vw;
+      background: var(--surface);
+      z-index: 60;
+      transform: translateX(-100%);
+      transition: transform 0.24s ease;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 4px 0 24px rgba(122, 20, 77, 0.14);
+    }
+
+    .side-drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-header {
+      background: var(--primary);
+      color: #FFFFFF;
+      padding: 26px 20px 20px;
+    }
+
+    .drawer-header h2 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 2.5px;
+    }
+
+    .drawer-header p {
+      margin: 4px 0 0;
+      font-size: 12px;
+      opacity: 0.85;
+    }
+
+    .drawer-nav {
+      padding: 16px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+
+    .side-tab-btn {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      padding: 13px 14px;
+      border: none;
+      border-radius: 11px;
+      background: transparent;
+      color: var(--text);
+      font-size: 15px;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .side-tab-btn.active {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+    }
+
+    .drawer-footer {
+      padding: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    /* Main Layout */
+    .main-content {
+      padding: 14px;
+      flex: 1;
+      padding-bottom: 44px;
+    }
+
+    .view-section {
+      display: none;
+    }
+
+    .view-section.active {
+      display: block;
+    }
+
+    .backup-banner {
+      background: var(--warn-bg);
+      color: var(--primary-dark);
+      border: 1px solid var(--warn-border);
+      border-radius: 12px;
+      padding: 11px 12px;
+      margin-bottom: 12px;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin: 0 0 12px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .section-label {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--text-muted);
+      margin: 0 0 10px 0;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: none;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      min-height: 44px;
+      transition: opacity 0.15s;
+    }
+
+    .btn:active {
+      opacity: 0.78;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--primary-dark);
+      border: 1.5px solid var(--border);
+    }
+
+    .btn-soft {
+      background: var(--surface-soft);
+      color: var(--primary-dark);
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .btn-danger-soft {
+      background: var(--danger-light);
+      color: var(--danger);
+    }
+
+    .btn-sm {
+      padding: 7px 12px;
+      min-height: 36px;
+      font-size: 13px;
+      border-radius: 8px;
+    }
+
+    .btn-block {
+      width: 100%;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-row > .btn {
+      flex: 1;
+    }
+
+    /* Inputs */
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    input[type="text"],
+    input[type="url"],
+    input[type="number"],
+    input[type="date"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 15px;
+      font-family: inherit;
+      background: #FFFFFF;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+
+    input:focus, textarea:focus, select:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 66px;
+    }
+
+    /* Calendar */
+    .cal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .cal-month-label {
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .cal-nav-btn {
+      background: var(--surface-soft);
+      border: none;
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--primary-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cal-weekdays {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      text-align: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+    }
+
+    .cal-day {
+      aspect-ratio: 1 / 1.08;
+      border-radius: 10px;
+      border: 1.5px solid transparent;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 5px 2px 3px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .cal-day.empty {
+      background: transparent;
+      cursor: default;
+    }
+
+    .cal-day.today {
+      border-color: var(--primary);
+    }
+
+    .cal-day.selected {
+      background: var(--primary);
+      color: #FFFFFF;
+      border-color: var(--primary);
+    }
+
+    .cal-badges {
+      margin-top: auto;
+      display: flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .cal-order-pill {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 8px;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+    }
+
+    .cal-day.selected .cal-order-pill {
+      background: rgba(255, 255, 255, 0.25);
+      color: #FFFFFF;
+    }
+
+    .cal-menu-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--primary);
+    }
+
+    .cal-day.selected .cal-menu-dot {
+      background: #FFFFFF;
+    }
+
+    .cal-legend {
+      display: flex;
+      gap: 16px;
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 10px;
+      justify-content: center;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    /* Production Summary (Size-aware) */
+    .prep-group {
+      padding: 11px 12px;
+      background: var(--bg);
+      border-radius: 10px;
+      margin-bottom: 8px;
+      border: 1px solid var(--border);
+    }
+
+    .prep-group-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .prep-item-name {
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .prep-total-muted {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .prep-sizes-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .prep-size-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 13px;
+    }
+
+    .prep-size-count {
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    .prep-size-label {
+      font-weight: 600;
+      color: var(--text-muted);
+      font-size: 12px;
+    }
+
+    /* Order Cards */
+    .order-card {
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 13px;
+      margin-bottom: 10px;
+      background: #FFFFFF;
+    }
+
+    .order-card.done {
+      opacity: 0.65;
+      background: var(--bg);
+    }
+
+    .order-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .order-customer {
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .order-total {
+      font-weight: 700;
+      color: var(--primary-dark);
+      font-size: 14px;
+    }
+
+    .order-items-list {
+      margin: 6px 0;
+      padding-left: 18px;
+      font-size: 14px;
+    }
+
+    .order-meta {
+      font-size: 13px;
+      color: var(--text-muted);
+      background: var(--bg);
+      padding: 8px 10px;
+      border-radius: 8px;
+      margin-top: 8px;
+    }
+
+    /* Segmented Tabs */
+    .segmented-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--surface-soft);
+      padding: 4px;
+      border-radius: 11px;
+      gap: 4px;
+    }
+
+    .segmented-btn {
+      padding: 10px 8px;
+      border: none;
+      border-radius: 8px;
+      background: transparent;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .segmented-btn.active {
+      background: var(--surface);
+      color: var(--primary-dark);
+      box-shadow: 0 1px 4px rgba(147, 17, 88, 0.08);
+    }
+
+    .date-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .date-bar input[type="date"] {
+      margin-bottom: 0;
+      flex: 1;
+      text-align: center;
+      font-weight: 700;
+    }
+
+    /* Item Rows */
+    .item-select-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .item-select-row:last-child {
+      border-bottom: none;
+    }
+
+    .item-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .item-title {
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .item-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .size-badge {
+      display: inline-block;
+      background: var(--surface-soft);
+      color: var(--primary-dark);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+      margin-left: 4px;
+    }
+
+    .special-badge {
+      display: inline-block;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      border: 1px solid var(--warn-border);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 6px;
+      margin-left: 4px;
+    }
+
+    .qty-stepper {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .qty-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      font-size: 17px;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--primary-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .qty-val {
+      min-width: 24px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    .stock-input {
+      width: 74px !important;
+      margin-bottom: 0 !important;
+      padding: 6px 8px !important;
+      text-align: center;
+      font-size: 13px !important;
+    }
+
+    /* Size Selector Pills */
+    .size-picker {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .size-toggle-btn {
+      padding: 10px 4px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      background: #FFFFFF;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      color: var(--text);
+    }
+
+    .size-toggle-btn.active {
+      background: var(--primary);
+      color: #FFFFFF;
+      border-color: var(--primary);
+    }
+
+    .size-price-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+      background: var(--bg);
+      padding: 8px 10px;
+      border-radius: 10px;
+    }
+
+    .size-price-row span {
+      font-weight: 700;
+      min-width: 76px;
+      font-size: 13px;
+    }
+
+    .size-price-row input {
+      margin-bottom: 0;
+    }
+
+    .switch-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 12px;
+      background: var(--bg);
+      border-radius: 10px;
+      margin-bottom: 12px;
+    }
+
+    .check-box {
+      width: 21px;
+      height: 21px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .status-box {
+      background: var(--bg);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .total-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 14px;
+      background: var(--surface-soft);
+      border-radius: 10px;
+      margin-bottom: 14px;
+    }
+
+    /* Modals */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(39, 19, 29, 0.5);
+      z-index: 80;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--surface);
+      border-radius: 16px;
+      padding: 18px;
+      width: 100%;
+      max-width: 440px;
+      max-height: 85vh;
+      overflow-y: auto;
+      box-shadow: 0 12px 32px rgba(39, 19, 29, 0.22);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: var(--text);
+      color: #FFFFFF;
+      padding: 11px 18px;
+      border-radius: 24px;
+      font-size: 13px;
+      font-weight: 600;
+      z-index: 100;
+      opacity: 0;
+      transition: all 0.25s ease;
+      pointer-events: none;
+      max-width: 90vw;
+      text-align: center;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    .empty-msg {
+      text-align: center;
+      padding: 18px 10px;
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    .over-limit {
+      color: var(--danger);
+      font-weight: 700;
+    }
+
+    .divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 14px 0;
+    }
+  </style>
+</head>
+<body>
+
+<div class="app-shell">
+  <!-- Header -->
+  <header class="app-header">
+    <button class="icon-btn" onclick="toggleDrawer(true)" aria-label="Menu">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+        <line x1="4" y1="7" x2="20" y2="7"></line>
+        <line x1="4" y1="12" x2="20" y2="12"></line>
+        <line x1="4" y1="17" x2="20" y2="17"></line>
+      </svg>
+    </button>
+    <div class="header-titles">
+      <h1 class="brand-name">LAGUNA</h1>
+      <p class="view-subtitle" id="headerSubtitle">Calendar</p>
+    </div>
+    <button class="status-pill" id="headerCloudBadge" onclick="jumpToBackupSettings()">Saved on Phone</button>
+  </header>
+
+  <!-- Side Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop" onclick="toggleDrawer(false)"></div>
+  <aside class="side-drawer" id="sideDrawer">
+    <div class="drawer-header">
+      <h2>LAGUNA</h2>
+      <p>Order Organizer</p>
+    </div>
+    <nav class="drawer-nav">
+      <button class="side-tab-btn active" id="nav-calendar" onclick="switchView('calendar')">
+        <span>Calendar</span>
+      </button>
+      <button class="side-tab-btn" id="nav-orders" onclick="switchView('orders')">
+        <span>Take Orders</span>
+      </button>
+      <button class="side-tab-btn" id="nav-settings" onclick="switchView('settings')">
+        <span>Menu & Backup</span>
+      </button>
+    </nav>
+    <div class="drawer-footer">
+      LAGUNA Order Sheet
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+
+    <!-- ==================== VIEW 1: CALENDAR ==================== -->
+    <section id="view-calendar" class="view-section active">
+      <div class="backup-banner" id="backupReminderBanner" style="display:none;">
+        <div>
+          <strong>Reminder:</strong> Save a backup copy in Menu & Backup.
+        </div>
+        <button class="btn btn-primary btn-sm" onclick="jumpToBackupSettings()">Back up</button>
+      </div>
+
+      <div class="card">
+        <div class="cal-header">
+          <button class="cal-nav-btn" onclick="changeMonth(-1)" aria-label="Previous month">&lsaquo;</button>
+          <div class="cal-month-label" id="calMonthLabel">Month Year</div>
+          <div style="display:flex; gap:6px;">
+            <button class="btn btn-soft btn-sm" onclick="goToday()">Today</button>
+            <button class="cal-nav-btn" onclick="changeMonth(1)" aria-label="Next month">&rsaquo;</button>
+          </div>
+        </div>
+        <div class="cal-weekdays">
+          <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
+        </div>
+        <div class="cal-grid" id="calGrid"></div>
+        <div class="cal-legend">
+          <span class="legend-item"><span class="cal-menu-dot"></span> Menu set</span>
+          <span class="legend-item"><span class="cal-order-pill">2</span> Orders</span>
+        </div>
+      </div>
+
+      <!-- Selected Date Summary -->
+      <div class="card">
+        <div class="card-title">
+          <span id="selectedDateHeading">Selected Date</span>
+        </div>
+
+        <div class="btn-row" style="margin-bottom: 10px;">
+          <button class="btn btn-soft" onclick="openOrderTakingForDate('menu')">Set Menu</button>
+          <button class="btn btn-primary" onclick="openOrderTakingForDate('order')">+ Add Order</button>
+        </div>
+
+        <div class="btn-row" style="margin-bottom: 16px;">
+          <button class="btn btn-outline btn-sm" onclick="shareDailyOrderToMemo()">Share to Memo</button>
+          <button class="btn btn-outline btn-sm" onclick="copyDailyOrderText()">Copy Daily Order</button>
+        </div>
+
+        <p class="section-label">Items to Make</p>
+        <div id="productionSummary"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>Customer Orders</span>
+          <span id="dailyRevenueBadge" style="font-size:13px; color: var(--primary-dark);"></span>
+        </div>
+        <div id="dailyOrdersList"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: TAKE ORDERS ==================== -->
+    <section id="view-orders" class="view-section">
+      <div class="card" style="padding: 14px;">
+        <label>Date</label>
+        <div class="date-bar">
+          <button class="cal-nav-btn" onclick="shiftSelectedDate(-1)" aria-label="Previous day">&lsaquo;</button>
+          <input type="date" id="orderDatePicker" onchange="onOrderDateChanged(this.value)" />
+          <button class="cal-nav-btn" onclick="shiftSelectedDate(1)" aria-label="Next day">&rsaquo;</button>
+        </div>
+
+        <div class="segmented-tabs">
+          <button class="segmented-btn active" id="subtab-menu" onclick="switchOrderSubtab('menu')">1. Day's Menu</button>
+          <button class="segmented-btn" id="subtab-order" onclick="switchOrderSubtab('order')">2. New Order</button>
+        </div>
+      </div>
+
+      <!-- Sub-tab A: Day's Menu -->
+      <div id="orders-menu-panel">
+        <div class="card">
+          <div class="card-title">
+            <span>Choose Items for This Day (A-Z)</span>
+            <button class="btn btn-soft btn-sm" onclick="switchView('settings')">Edit Log</button>
+          </div>
+          <p style="font-size:12px; color:var(--text-muted); margin-top:-6px; margin-bottom:10px;">
+            Tick the items on the menu for this date. You can also set a max quantity.
+          </p>
+          <div id="dailyMenuChecklist"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Special Orders</div>
+          <div class="switch-row">
+            <div>
+              <div style="font-weight:700; font-size:14px;">Allow custom special orders</div>
+              <div style="font-size:12px; color:var(--text-muted);">Accept off-menu requests on this date</div>
+            </div>
+            <input type="checkbox" class="check-box" id="allowSpecialToggle" onchange="toggleAllowSpecial(this.checked)" />
+          </div>
+
+          <hr class="divider" />
+          <label>Add a one-day special item (optional)</label>
+          <input type="text" id="specialMenuName" placeholder="Item name" />
+          <div style="display:grid; grid-template-columns: 1fr 1fr 1fr; gap:8px;">
+            <select id="specialMenuSize">
+              <option value="S">Size: S</option>
+              <option value="M" selected>Size: M</option>
+              <option value="L">Size: L</option>
+              <option value="1-Size">1-Size</option>
+            </select>
+            <input type="number" id="specialMenuPrice" placeholder="Price" min="0" step="0.01" />
+            <input type="number" id="specialMenuLimit" placeholder="Max qty" min="1" />
+          </div>
+          <button class="btn btn-soft btn-block" onclick="addSpecialMenuItem()">Add Special Item</button>
+          <div id="specialMenuItemsList" style="margin-top:10px;"></div>
+        </div>
+
+        <button class="btn btn-primary btn-block" onclick="switchOrderSubtab('order')">
+          Next: Add Customer Order
+        </button>
+      </div>
+
+      <!-- Sub-tab B: New Customer Order -->
+      <div id="orders-form-panel" style="display:none;">
+        <div class="card">
+          <div class="card-title">
+            <span id="orderFormTitle">New Order</span>
+            <button class="btn btn-soft btn-sm" id="cancelEditOrderBtn" style="display:none;" onclick="resetOrderForm()">Cancel</button>
+          </div>
+
+          <label>Customer Name *</label>
+          <input type="text" id="custName" placeholder="Who is ordering?" />
+
+          <label>Items from Day's Menu</label>
+          <div id="orderMenuSelector" style="margin-bottom: 12px;"></div>
+
+          <div id="inlineSpecialWrapper" style="margin-bottom: 14px;">
+            <button type="button" class="btn btn-outline btn-sm btn-block" id="toggleSpecialBoxBtn" onclick="toggleInlineSpecialBox()">
+              + Add Custom Special Order Item
+            </button>
+            <div id="inlineSpecialBox" style="display:none; background: var(--bg); padding: 12px; border-radius: 12px; margin-top: 8px; border: 1px solid var(--border);">
+              <label>Custom Item Name</label>
+              <input type="text" id="inlineSpecialName" placeholder="Special item name" />
+              <div style="display:grid; grid-template-columns: 1fr 1fr 1fr; gap:8px;">
+                <select id="inlineSpecialSize">
+                  <option value="S">S</option>
+                  <option value="M" selected>M</option>
+                  <option value="L">L</option>
+                  <option value="1-Size">1-Size</option>
+                </select>
+                <input type="number" id="inlineSpecialPrice" placeholder="Price" min="0" step="0.01" />
+                <input type="number" id="inlineSpecialQty" placeholder="Qty" value="1" min="1" />
+              </div>
+              <button class="btn btn-soft btn-sm btn-block" onclick="addInlineSpecialToCart()">Attach to Order</button>
+            </div>
+            <div id="inlineSpecialCartList" style="margin-top:8px;"></div>
+          </div>
+
+          <div class="total-bar">
+            <span style="font-weight:700;">Total</span>
+            <span id="liveOrderTotal" style="font-size:18px; font-weight:800; color:var(--primary-dark);">$0.00</span>
+          </div>
+
+          <label>Address</label>
+          <textarea id="custAddress" placeholder="Delivery address or Pickup"></textarea>
+
+          <label>Important Notes</label>
+          <textarea id="custNotes" placeholder="Time, allergies, special instructions..."></textarea>
+
+          <button class="btn btn-primary btn-block" id="saveOrderBtn" onclick="saveCustomerOrder()">Save Order</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: MENU & BACKUP (SETTINGS) ==================== -->
+    <section id="view-settings" class="view-section">
+      <!-- Add / Edit Menu Item -->
+      <div class="card">
+        <div class="card-title">
+          <span id="itemFormTitle">Add Menu Item</span>
+          <button class="btn btn-soft btn-sm" id="cancelItemEditBtn" style="display:none;" onclick="resetItemForm()">Cancel</button>
+        </div>
+
+        <label>Item Name *</label>
+        <input type="text" id="newItemName" placeholder="e.g. Chocolate Cake" />
+
+        <label>Sizes & Prices</label>
+        <div class="size-picker">
+          <button type="button" class="size-toggle-btn" id="sizeBtn-S" onclick="toggleSizeOption('S')">S</button>
+          <button type="button" class="size-toggle-btn active" id="sizeBtn-M" onclick="toggleSizeOption('M')">M</button>
+          <button type="button" class="size-toggle-btn" id="sizeBtn-L" onclick="toggleSizeOption('L')">L</button>
+          <button type="button" class="size-toggle-btn" id="sizeBtn-1-Size" onclick="toggleSizeOption('1-Size')">1-Size</button>
+        </div>
+
+        <div id="sizePricesContainer"></div>
+
+        <button class="btn btn-primary btn-block" id="saveItemBtn" onclick="saveMenuItem()" style="margin-top:8px;">
+          Save Item
+        </button>
+      </div>
+
+      <!-- Menu Log -->
+      <div class="card">
+        <div class="card-title">
+          <span>Menu Log (A-Z)</span>
+        </div>
+        <div id="settingsMenuLogList"></div>
+      </div>
+
+      <!-- Backup & Cloud Sync -->
+      <div class="card" id="dataSafetyCard">
+        <div class="card-title">
+          <span>Backup & Data Safety</span>
+        </div>
+
+        <div class="status-box" id="backupStatusSummary">
+          Checking storage...
+        </div>
+
+        <p class="section-label">Quick Device Backup</p>
+        <div class="btn-row" style="margin-bottom: 8px;">
+          <button class="btn btn-primary btn-sm" onclick="shareOrDownloadBackup()">Save Backup File</button>
+          <button class="btn btn-soft btn-sm" onclick="document.getElementById('importFileInput').click()">Restore File</button>
+        </div>
+        <div class="btn-row" style="margin-bottom: 14px;">
+          <button class="btn btn-outline btn-sm" onclick="copyBackupText()">Copy Backup Text</button>
+          <button class="btn btn-outline btn-sm" onclick="openPasteBackupModal()">Paste Backup Text</button>
+        </div>
+        <input type="file" id="importFileInput" accept=".json,application/json" style="display:none;" onchange="importBackup(event)" />
+
+        <hr class="divider" />
+        <p class="section-label">Google Sheets Auto-Backup (Optional)</p>
+        <label>Web App Link</label>
+        <input type="url" id="cloudUrlInput" placeholder="https://script.google.com/macros/s/..." />
+
+        <div class="switch-row">
+          <div>
+            <div style="font-weight:700; font-size:14px;">Auto-save to Cloud</div>
+            <div style="font-size:12px; color:var(--text-muted);">Syncs automatically when online</div>
+          </div>
+          <input type="checkbox" class="check-box" id="autoSyncToggle" onchange="saveCloudSettings()" />
+        </div>
+
+        <div class="btn-row">
+          <button class="btn btn-soft btn-sm" onclick="pushToCloud(false)">Save to Cloud Now</button>
+          <button class="btn btn-outline btn-sm" onclick="restoreFromCloud()">Load from Cloud</button>
+        </div>
+      </div>
+
+      <!-- Currency -->
+      <div class="card">
+        <div class="card-title">Currency</div>
+        <select id="currencySelect" onchange="changeCurrency(this.value)" style="margin-bottom:0;">
+          <option value="$">$ (Dollar)</option>
+          <option value="₱">₱ (Peso)</option>
+          <option value="¥">¥ (Yen)</option>
+          <option value="€">€ (Euro)</option>
+          <option value="£">£ (Pound)</option>
+        </select>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- Memo Preview Modal -->
+<div class="modal-overlay" id="memoModal">
+  <div class="modal-card">
+    <div class="card-title">
+      <span>Daily Order for Memo</span>
+      <button class="btn btn-soft btn-sm" onclick="closeModal('memoModal')">Close</button>
+    </div>
+    <textarea id="memoPreviewText" rows="12" readonly style="font-size:13px; background:var(--bg);"></textarea>
+    <button class="btn btn-primary btn-block" onclick="copyFromMemoModal()">Copy to Clipboard</button>
+  </div>
+</div>
+
+<!-- Paste Backup Modal -->
+<div class="modal-overlay" id="pasteBackupModal">
+  <div class="modal-card">
+    <div class="card-title">
+      <span>Restore from Backup Text</span>
+      <button class="btn btn-soft btn-sm" onclick="closeModal('pasteBackupModal')">Close</button>
+    </div>
+    <label>Paste your saved backup text:</label>
+    <textarea id="pasteBackupInput" rows="7" placeholder='{"currency":"$","menuLog":...}'></textarea>
+    <button class="btn btn-primary btn-block" onclick="restoreFromPastedText()">Restore Data</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  const STORAGE_KEY = 'laguna_orders_app_v1';
+  const CLOUD_CFG_KEY = 'laguna_cloud_cfg_v1';
+  const IDB_NAME = 'LagunaOrdersDB';
+  const IDB_STORE = 'backupStore';
+  const SIZE_ORDER = ['S', 'M', 'L', '1-Size'];
+
+  let appData = loadDataSync();
+  let cloudCfg = loadCloudCfg();
+  let cloudSyncState = 'idle';
+  let cloudSyncTimer = null;
+
+  let currentView = 'calendar';
+  let currentOrderSubtab = 'menu';
+
+  const todayDate = new Date();
+  let calYear = todayDate.getFullYear();
+  let calMonth = todayDate.getMonth();
+  let selectedDate = getTodayStr();
+
+  let editingItemId = null;
+  let activeSizes = { S: false, M: true, L: false, '1-Size': false };
+  let sizePrices = { S: '', M: '', L: '', '1-Size': '' };
+
+  let editingOrderId = null;
+  let orderCartQty = {};
+  let inlineSpecialCart = [];
+
+  // Normalize old 'Regular' size label cleanly to '1-Size'
+  function displaySize(sz) {
+    return sz === 'Regular' ? '1-Size' : (sz || '1-Size');
+  }
+
+  function sortSizesList(sizesArr, keyFn = x => x) {
+    return [...sizesArr].sort((a, b) => {
+      const sa = displaySize(keyFn(a));
+      const sb = displaySize(keyFn(b));
+      const ia = SIZE_ORDER.indexOf(sa);
+      const ib = SIZE_ORDER.indexOf(sb);
+      if (ia !== -1 && ib !== -1) return ia - ib;
+      if (ia !== -1) return -1;
+      if (ib !== -1) return 1;
+      return sa.localeCompare(sb);
+    });
+  }
+
+  // ---------------- STORAGE & DATA SAFETY ----------------
+  function emptyAppData() {
+    return { currency: '$', menuLog: [], dailyMenus: {}, orders: [], updatedAt: 0 };
+  }
+
+  function isAppDataEmpty(d) {
+    if (!d) return true;
+    return (!d.menuLog || d.menuLog.length === 0) &&
+           (!d.orders || d.orders.length === 0) &&
+           (!d.dailyMenus || Object.keys(d.dailyMenus).length === 0);
+  }
+
+  function loadDataSync() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        return {
+          currency: parsed.currency || '$',
+          menuLog: Array.isArray(parsed.menuLog) ? parsed.menuLog : [],
+          dailyMenus: parsed.dailyMenus || {},
+          orders: Array.isArray(parsed.orders) ? parsed.orders : [],
+          updatedAt: parsed.updatedAt || 0
+        };
+      }
+    } catch (e) {}
+    return emptyAppData();
+  }
+
+  function loadCloudCfg() {
+    try {
+      const raw = localStorage.getItem(CLOUD_CFG_KEY);
+      if (raw) {
+        const p = JSON.parse(raw);
+        return {
+          url: p.url || '',
+          autoSync: !!p.autoSync,
+          lastCloudSyncAt: p.lastCloudSyncAt || 0,
+          lastFileBackupAt: p.lastFileBackupAt || 0
+        };
+      }
+    } catch (e) {}
+    return { url: '', autoSync: false, lastCloudSyncAt: 0, lastFileBackupAt: 0 };
+  }
+
+  function saveCloudCfgObj() {
+    try { localStorage.setItem(CLOUD_CFG_KEY, JSON.stringify(cloudCfg)); } catch (e) {}
+    idbSet('cloudCfg', cloudCfg);
+    updateCloudHeaderBadge();
+    updateBackupReminderBanner();
+  }
+
+  function openIDB() {
+    return new Promise((resolve, reject) => {
+      if (!window.indexedDB) return reject('No IndexedDB');
+      const req = indexedDB.open(IDB_NAME, 1);
+      req.onupgradeneeded = () => {
+        if (!req.result.objectStoreNames.contains(IDB_STORE)) {
+          req.result.createObjectStore(IDB_STORE);
+        }
+      };
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error);
+    });
+  }
+
+  async function idbGet(key) {
+    try {
+      const db = await openIDB();
+      return await new Promise((resolve) => {
+        const tx = db.transaction(IDB_STORE, 'readonly');
+        const req = tx.objectStore(IDB_STORE).get(key);
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => resolve(null);
+      });
+    } catch (e) { return null; }
+  }
+
+  async function idbSet(key, val) {
+    try {
+      const db = await openIDB();
+      return await new Promise((resolve) => {
+        const tx = db.transaction(IDB_STORE, 'readwrite');
+        tx.objectStore(IDB_STORE).put(val, key);
+        tx.oncomplete = () => resolve(true);
+        tx.onerror = () => resolve(false);
+      });
+    } catch (e) { return false; }
+  }
+
+  async function initStorageProtection() {
+    if (navigator.storage && navigator.storage.persist) {
+      try { await navigator.storage.persist(); } catch (e) {}
+    }
+
+    if (!cloudCfg.url) {
+      const idbCfg = await idbGet('cloudCfg');
+      if (idbCfg && idbCfg.url) {
+        cloudCfg = { ...cloudCfg, ...idbCfg };
+        try { localStorage.setItem(CLOUD_CFG_KEY, JSON.stringify(cloudCfg)); } catch (e) {}
+      }
+    }
+
+    const idbData = await idbGet('appData');
+    if (isAppDataEmpty(appData) && idbData && !isAppDataEmpty(idbData)) {
+      appData = idbData;
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appData)); } catch (e) {}
+      renderCalendarView();
+      showToast('Recovered data from device backup');
+    } else if (!isAppDataEmpty(appData)) {
+      await idbSet('appData', appData);
+    }
+
+    updateCloudHeaderBadge();
+    updateBackupReminderBanner();
+    if (currentView === 'settings') renderBackupStatus();
+  }
+
+  function saveData() {
+    appData.updatedAt = Date.now();
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+    } catch (e) {
+      showToast('Device storage full. Save a backup file.');
+    }
+    idbSet('appData', appData);
+    updateBackupReminderBanner();
+
+    if (cloudCfg.url && cloudCfg.autoSync && !isAppDataEmpty(appData)) {
+      cloudSyncState = 'syncing';
+      updateCloudHeaderBadge();
+      clearTimeout(cloudSyncTimer);
+      cloudSyncTimer = setTimeout(() => pushToCloud(true), 1200);
+    }
+  }
+
+  function saveCloudSettings() {
+    const urlInput = document.getElementById('cloudUrlInput').value.trim();
+    const autoSync = document.getElementById('autoSyncToggle').checked;
+    cloudCfg.url = urlInput;
+    cloudCfg.autoSync = autoSync;
+    saveCloudCfgObj();
+    renderBackupStatus();
+    if (urlInput && autoSync && !isAppDataEmpty(appData)) {
+      pushToCloud(true);
+    }
+  }
+
+  async function pushToCloud(silent = false) {
+    const urlField = document.getElementById('cloudUrlInput');
+    if (urlField && urlField.value.trim()) {
+      cloudCfg.url = urlField.value.trim();
+      cloudCfg.autoSync = document.getElementById('autoSyncToggle').checked;
+      saveCloudCfgObj();
+    }
+
+    if (!cloudCfg.url) {
+      if (!silent) showToast('Enter your Google Sheets Web App link first');
+      return;
+    }
+
+    cloudSyncState = 'syncing';
+    updateCloudHeaderBadge();
+
+    try {
+      const res = await fetch(cloudCfg.url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(appData)
+      });
+      const data = await res.json();
+      if (data && data.ok) {
+        cloudSyncState = 'synced';
+        cloudCfg.lastCloudSyncAt = Date.now();
+        saveCloudCfgObj();
+        if (!silent) showToast('Saved to Google Sheets');
+      } else {
+        throw new Error((data && data.error) || 'Sync failed');
+      }
+    } catch (err) {
+      cloudSyncState = 'error';
+      updateCloudHeaderBadge();
+      if (!silent) showToast('Cloud sync failed. Check your link.');
+    }
+    if (currentView === 'settings') renderBackupStatus();
+  }
+
+  async function restoreFromCloud() {
+    const urlField = document.getElementById('cloudUrlInput');
+    if (urlField && urlField.value.trim()) {
+      cloudCfg.url = urlField.value.trim();
+      saveCloudCfgObj();
+    }
+    if (!cloudCfg.url) return showToast('Enter your Google Sheets Web App link first');
+
+    if (!isAppDataEmpty(appData)) {
+      if (!confirm('Load data from Google Cloud? This replaces what is currently on this phone.')) return;
+    }
+
+    cloudSyncState = 'syncing';
+    updateCloudHeaderBadge();
+
+    try {
+      const res = await fetch(cloudCfg.url);
+      const data = await res.json();
+      if (data && data.empty) {
+        cloudSyncState = 'idle';
+        updateCloudHeaderBadge();
+        return showToast('Google Sheet backup is empty');
+      }
+      if (!data || !Array.isArray(data.menuLog) || !Array.isArray(data.orders)) {
+        throw new Error('Invalid cloud data');
+      }
+      appData = {
+        currency: data.currency || '$',
+        menuLog: data.menuLog,
+        dailyMenus: data.dailyMenus || {},
+        orders: data.orders,
+        updatedAt: Date.now()
+      };
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appData)); } catch (e) {}
+      await idbSet('appData', appData);
+      cloudSyncState = 'synced';
+      cloudCfg.lastCloudSyncAt = Date.now();
+      saveCloudCfgObj();
+      renderSettingsView();
+      renderCalendarView();
+      showToast('Loaded from Google Cloud');
+    } catch (err) {
+      cloudSyncState = 'error';
+      updateCloudHeaderBadge();
+      showToast('Could not load from Cloud');
+    }
+  }
+
+  function updateCloudHeaderBadge() {
+    const badge = document.getElementById('headerCloudBadge');
+    if (!cloudCfg.url) {
+      badge.textContent = 'Local';
+      return;
+    }
+    if (cloudSyncState === 'syncing') badge.textContent = 'Syncing...';
+    else if (cloudSyncState === 'error') badge.textContent = 'Sync Error';
+    else if (cloudSyncState === 'synced' || cloudCfg.lastCloudSyncAt) badge.textContent = 'Cloud Synced';
+    else badge.textContent = 'Cloud Ready';
+  }
+
+  function updateBackupReminderBanner() {
+    const banner = document.getElementById('backupReminderBanner');
+    if (!banner) return;
+    if (isAppDataEmpty(appData) || (cloudCfg.url && cloudCfg.autoSync)) {
+      banner.style.display = 'none';
+      return;
+    }
+    const threeDaysMs = 3 * 24 * 60 * 60 * 1000;
+    const latestBackup = Math.max(cloudCfg.lastFileBackupAt || 0, cloudCfg.lastCloudSyncAt || 0);
+    const needsBackup = !latestBackup || (Date.now() - latestBackup > threeDaysMs);
+    banner.style.display = needsBackup ? 'flex' : 'none';
+  }
+
+  function renderBackupStatus() {
+    const urlInput = document.getElementById('cloudUrlInput');
+    const toggle = document.getElementById('autoSyncToggle');
+    if (urlInput) urlInput.value = cloudCfg.url || '';
+    if (toggle) toggle.checked = !!cloudCfg.autoSync;
+
+    const lastFile = cloudCfg.lastFileBackupAt ? new Date(cloudCfg.lastFileBackupAt).toLocaleString() : 'Never';
+    const lastCloud = cloudCfg.lastCloudSyncAt ? new Date(cloudCfg.lastCloudSyncAt).toLocaleString() : 'Never';
+
+    document.getElementById('backupStatusSummary').innerHTML = `
+      <div><strong>Device Storage:</strong> Protected (Dual Saved)</div>
+      <div><strong>Last File/Text Backup:</strong> ${esc(lastFile)}</div>
+      <div><strong>Last Cloud Sync:</strong> ${esc(lastCloud)}</div>
+    `;
+  }
+
+  function jumpToBackupSettings() {
+    switchView('settings');
+    setTimeout(() => {
+      const el = document.getElementById('dataSafetyCard');
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+    }, 80);
+  }
+
+  async function shareOrDownloadBackup() {
+    const jsonStr = JSON.stringify(appData, null, 2);
+    const filename = `laguna-backup-${getTodayStr()}.json`;
+    cloudCfg.lastFileBackupAt = Date.now();
+    saveCloudCfgObj();
+    if (currentView === 'settings') renderBackupStatus();
+
+    try {
+      const file = new File([jsonStr], filename, { type: 'application/json' });
+      if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
+        await navigator.share({ files: [file], title: 'LAGUNA Backup' });
+        showToast('Backup saved');
+        return;
+      }
+    } catch (err) {
+      if (err && err.name === 'AbortError') return;
+    }
+
+    const blob = new Blob([jsonStr], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    a.click();
+    URL.revokeObjectURL(url);
+    showToast('Backup file downloaded');
+  }
+
+  async function copyBackupText() {
+    const jsonStr = JSON.stringify(appData);
+    try {
+      await navigator.clipboard.writeText(jsonStr);
+      cloudCfg.lastFileBackupAt = Date.now();
+      saveCloudCfgObj();
+      if (currentView === 'settings') renderBackupStatus();
+      showToast('Backup text copied');
+    } catch (e) {
+      document.getElementById('memoPreviewText').value = jsonStr;
+      document.getElementById('memoModal').classList.add('open');
+    }
+  }
+
+  function openPasteBackupModal() {
+    document.getElementById('pasteBackupInput').value = '';
+    document.getElementById('pasteBackupModal').classList.add('open');
+  }
+
+  function restoreFromPastedText() {
+    const txt = document.getElementById('pasteBackupInput').value.trim();
+    if (!txt) return showToast('Paste your backup text first');
+    applyImportedBackup(txt);
+    closeModal('pasteBackupModal');
+  }
+
+  function importBackup(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      applyImportedBackup(e.target.result);
+    };
+    reader.readAsText(file);
+    event.target.value = '';
+  }
+
+  function applyImportedBackup(rawText) {
+    try {
+      const imported = JSON.parse(rawText);
+      if (!Array.isArray(imported.menuLog) || !Array.isArray(imported.orders)) {
+        return showToast('Invalid backup data');
+      }
+      appData = {
+        currency: imported.currency || '$',
+        menuLog: imported.menuLog,
+        dailyMenus: imported.dailyMenus || {},
+        orders: imported.orders,
+        updatedAt: Date.now()
+      };
+      saveData();
+      renderSettingsView();
+      renderCalendarView();
+      showToast('Data restored');
+    } catch (err) {
+      showToast('Could not read backup data');
+    }
+  }
+
+  // ---------------- SHARE DAILY ORDER TO MEMO (NO EMOJIS) ----------------
+  function buildDailyOrderMemoText(dateStr) {
+    const dayOrders = appData.orders.filter(o => o.date === dateStr);
+    if (dayOrders.length === 0) return null;
+
+    const groups = {};
+    let totalRevenue = 0;
+
+    dayOrders.forEach(order => {
+      order.items.forEach(item => {
+        const sizeLabel = displaySize(item.size);
+        const groupKey = `${item.name}__${item.isSpecial ? 'sp' : 'reg'}`;
+        if (!groups[groupKey]) {
+          groups[groupKey] = { name: item.name, isSpecial: !!item.isSpecial, sizes: {} };
+        }
+        groups[groupKey].sizes[sizeLabel] = (groups[groupKey].sizes[sizeLabel] || 0) + (Number(item.qty) || 0);
+        totalRevenue += (Number(item.price) || 0) * (Number(item.qty) || 0);
+      });
+    });
+
+    const sortedGroups = Object.values(groups).sort((a, b) => a.name.localeCompare(b.name));
+    const lines = [];
+    lines.push(`LAGUNA - ${formatPrettyDate(dateStr)}`);
+    lines.push('--------------------------------');
+    lines.push('ITEMS TO MAKE:');
+    sortedGroups.forEach(g => {
+      const orderedSizes = sortSizesList(Object.keys(g.sizes));
+      orderedSizes.forEach(sz => {
+        lines.push(`- ${g.name} (${sz})${g.isSpecial ? ' [Special]' : ''} x ${g.sizes[sz]}`);
+      });
+    });
+    lines.push('');
+    lines.push(`CUSTOMER ORDERS (${dayOrders.length}):`);
+    dayOrders.forEach((order, idx) => {
+      const orderTotal = order.items.reduce((s, i) => s + (Number(i.price) * Number(i.qty)), 0);
+      const status = order.done ? ' [Done]' : ' [Pending]';
+      lines.push(`${idx + 1}. ${order.customerName} - ${formatMoney(orderTotal)}${status}`);
+      order.items.forEach(i => {
+        lines.push(`   ${i.qty} x ${i.name} (${displaySize(i.size)})${i.isSpecial ? ' [Special]' : ''}`);
+      });
+      if (order.address) lines.push(`   Address: ${order.address}`);
+      if (order.notes) lines.push(`   Notes: ${order.notes}`);
+      lines.push('');
+    });
+    lines.push(`Daily Total: ${formatMoney(totalRevenue)}`);
+
+    return lines.join('\n');
+  }
+
+  async function shareDailyOrderToMemo() {
+    const text = buildDailyOrderMemoText(selectedDate);
+    if (!text) return showToast('No orders on this date yet');
+
+    if (navigator.share) {
+      try {
+        await navigator.share({
+          title: `LAGUNA Orders - ${formatPrettyDate(selectedDate)}`,
+          text: text
+        });
+        return;
+      } catch (err) {
+        if (err && err.name === 'AbortError') return;
+      }
+    }
+
+    document.getElementById('memoPreviewText').value = text;
+    document.getElementById('memoModal').classList.add('open');
+  }
+
+  async function copyDailyOrderText() {
+    const text = buildDailyOrderMemoText(selectedDate);
+    if (!text) return showToast('No orders on this date yet');
+    try {
+      await navigator.clipboard.writeText(text);
+      showToast('Copied. Ready to paste into Memo.');
+    } catch (e) {
+      document.getElementById('memoPreviewText').value = text;
+      document.getElementById('memoModal').classList.add('open');
+    }
+  }
+
+  async function copyFromMemoModal() {
+    const text = document.getElementById('memoPreviewText').value;
+    try {
+      await navigator.clipboard.writeText(text);
+      showToast('Copied to clipboard');
+      closeModal('memoModal');
+    } catch (e) {
+      document.getElementById('memoPreviewText').select();
+      document.execCommand('copy');
+      showToast('Copied');
+    }
+  }
+
+  function closeModal(id) {
+    document.getElementById(id).classList.remove('open');
+  }
+
+  // ---------------- HELPERS ----------------
+  function getTodayStr() {
+    const d = new Date();
+    return formatDateStr(d.getFullYear(), d.getMonth(), d.getDate());
+  }
+
+  function formatDateStr(year, monthIndex, day) {
+    const m = String(monthIndex + 1).padStart(2, '0');
+    const dd = String(day).padStart(2, '0');
+    return `${year}-${m}-${dd}`;
+  }
+
+  function formatPrettyDate(dateStr) {
+    const [y, m, d] = dateStr.split('-').map(Number);
+    const dt = new Date(y, m - 1, d);
+    return dt.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
+  }
+
+  function formatMoney(val) {
+    const num = Number(val) || 0;
+    return `${appData.currency}${num.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+  }
+
+  function esc(str) {
+    return String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function uid(prefix = 'id') {
+    return `${prefix}_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+  }
+
+  function showToast(msg) {
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(window._toastTimer);
+    window._toastTimer = setTimeout(() => el.classList.remove('show'), 2500);
+  }
+
+  function getSortedMenuLog() {
+    return [...appData.menuLog].sort((a, b) => a.name.localeCompare(b.name));
+  }
+
+  function getDailyMenu(dateStr) {
+    if (!appData.dailyMenus[dateStr]) {
+      return { allowSpecial: true, items: [], specialMenuItems: [] };
+    }
+    const dm = appData.dailyMenus[dateStr];
+    return {
+      allowSpecial: dm.allowSpecial !== undefined ? dm.allowSpecial : true,
+      items: Array.isArray(dm.items) ? dm.items : [],
+      specialMenuItems: Array.isArray(dm.specialMenuItems) ? dm.specialMenuItems : []
+    };
+  }
+
+  function ensureDailyMenu(dateStr) {
+    if (!appData.dailyMenus[dateStr]) {
+      appData.dailyMenus[dateStr] = { allowSpecial: true, items: [], specialMenuItems: [] };
+    }
+    return appData.dailyMenus[dateStr];
+  }
+
+  // ---------------- NAVIGATION ----------------
+  function toggleDrawer(open) {
+    document.getElementById('sideDrawer').classList.toggle('open', open);
+    document.getElementById('drawerBackdrop').classList.toggle('open', open);
+  }
+
+  function switchView(view) {
+    currentView = view;
+    toggleDrawer(false);
+
+    document.querySelectorAll('.view-section').forEach(el => el.classList.remove('active'));
+    document.getElementById(`view-${view}`).classList.add('active');
+
+    document.querySelectorAll('.side-tab-btn').forEach(btn => btn.classList.remove('active'));
+    document.getElementById(`nav-${view}`).classList.add('active');
+
+    const titles = {
+      calendar: 'Calendar',
+      orders: 'Take Orders',
+      settings: 'Menu & Backup'
+    };
+    document.getElementById('headerSubtitle').textContent = titles[view];
+
+    if (view === 'calendar') renderCalendarView();
+    if (view === 'orders') renderOrdersView();
+    if (view === 'settings') renderSettingsView();
+    window.scrollTo(0, 0);
+  }
+
+  function openOrderTakingForDate(subtab) {
+    currentOrderSubtab = subtab;
+    switchView('orders');
+  }
+
+  // ---------------- CALENDAR VIEW ----------------
+  function changeMonth(delta) {
+    calMonth += delta;
+    if (calMonth < 0) { calMonth = 11; calYear--; }
+    if (calMonth > 11) { calMonth = 0; calYear++; }
+    renderCalendarView();
+  }
+
+  function goToday() {
+    const now = new Date();
+    calYear = now.getFullYear();
+    calMonth = now.getMonth();
+    selectedDate = getTodayStr();
+    renderCalendarView();
+  }
+
+  function selectCalendarDate(dateStr) {
+    selectedDate = dateStr;
+    renderCalendarView();
+  }
+
+  function renderCalendarView() {
+    const monthNames = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+    document.getElementById('calMonthLabel').textContent = `${monthNames[calMonth]} ${calYear}`;
+
+    const firstDay = new Date(calYear, calMonth, 1).getDay();
+    const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+    const todayStr = getTodayStr();
+
+    const orderCounts = {};
+    appData.orders.forEach(o => {
+      orderCounts[o.date] = (orderCounts[o.date] || 0) + 1;
+    });
+
+    const grid = document.getElementById('calGrid');
+    grid.innerHTML = '';
+
+    for (let i = 0; i < firstDay; i++) {
+      const empty = document.createElement('div');
+      empty.className = 'cal-day empty';
+      grid.appendChild(empty);
+    }
+
+    for (let d = 1; d <= daysInMonth; d++) {
+      const dateStr = formatDateStr(calYear, calMonth, d);
+      const cell = document.createElement('button');
+      cell.type = 'button';
+      cell.className = 'cal-day';
+      if (dateStr === todayStr) cell.classList.add('today');
+      if (dateStr === selectedDate) cell.classList.add('selected');
+
+      const dm = getDailyMenu(dateStr);
+      const hasMenu = dm.items.length > 0 || dm.specialMenuItems.length > 0;
+      const count = orderCounts[dateStr] || 0;
+
+      cell.innerHTML = `
+        <span>${d}</span>
+        <div class="cal-badges">
+          ${hasMenu ? '<span class="cal-menu-dot"></span>' : ''}
+          ${count > 0 ? `<span class="cal-order-pill">${count}</span>` : ''}
+        </div>
+      `;
+      cell.onclick = () => selectCalendarDate(dateStr);
+      grid.appendChild(cell);
+    }
+
+    renderDailySummary();
+  }
+
+  function renderDailySummary() {
+    document.getElementById('selectedDateHeading').textContent = formatPrettyDate(selectedDate);
+    const dayOrders = appData.orders.filter(o => o.date === selectedDate);
+
+    // Group by item name (and special flag), keeping every size separate
+    const groups = {};
+    let totalRevenue = 0;
+
+    dayOrders.forEach(order => {
+      order.items.forEach(item => {
+        const sizeLabel = displaySize(item.size);
+        const groupKey = `${item.name}__${item.isSpecial ? 'sp' : 'reg'}`;
+        if (!groups[groupKey]) {
+          groups[groupKey] = {
+            name: item.name,
+            isSpecial: !!item.isSpecial,
+            sizes: {},
+            totalQty: 0
+          };
+        }
+        const qty = Number(item.qty) || 0;
+        groups[groupKey].sizes[sizeLabel] = (groups[groupKey].sizes[sizeLabel] || 0) + qty;
+        groups[groupKey].totalQty += qty;
+        totalRevenue += (Number(item.price) || 0) * qty;
+      });
+    });
+
+    const summaryEl = document.getElementById('productionSummary');
+    const sortedGroups = Object.values(groups).sort((a, b) => a.name.localeCompare(b.name));
+
+    if (sortedGroups.length === 0) {
+      summaryEl.innerHTML = '<div class="empty-msg">No items ordered for this date yet.</div>';
+    } else {
+      summaryEl.innerHTML = sortedGroups.map(g => {
+        const orderedSizes = sortSizesList(Object.keys(g.sizes));
+        return `
+          <div class="prep-group">
+            <div class="prep-group-top">
+              <div class="prep-item-name">
+                ${esc(g.name)}
+                ${g.isSpecial ? '<span class="special-badge">Special</span>' : ''}
+              </div>
+              <div class="prep-total-muted">${g.totalQty} total</div>
+            </div>
+            <div class="prep-sizes-wrap">
+              ${orderedSizes.map(sz => `
+                <div class="prep-size-chip">
+                  <span class="prep-size-count">${g.sizes[sz]}</span>
+                  <span class="prep-size-label">${esc(sz)}</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    document.getElementById('dailyRevenueBadge').textContent =
+      dayOrders.length > 0 ? `${dayOrders.length} orders · ${formatMoney(totalRevenue)}` : '';
+
+    const ordersListEl = document.getElementById('dailyOrdersList');
+    if (dayOrders.length === 0) {
+      ordersListEl.innerHTML = '<div class="empty-msg">No customer orders on this date.</div>';
+    } else {
+      ordersListEl.innerHTML = dayOrders.map(order => {
+        const orderTotal = order.items.reduce((sum, i) => sum + (Number(i.price) * Number(i.qty)), 0);
+        return `
+          <div class="order-card ${order.done ? 'done' : ''}">
+            <div class="order-card-top">
+              <div>
+                <div class="order-customer">${esc(order.customerName)}</div>
+                <div class="order-total">${formatMoney(orderTotal)}</div>
+              </div>
+              <button class="btn btn-sm ${order.done ? 'btn-soft' : 'btn-accent'}" onclick="toggleOrderDone('${order.id}')">
+                ${order.done ? 'Done' : 'Mark Done'}
+              </button>
+            </div>
+            <ul class="order-items-list">
+              ${order.items.map(i => `
+                <li>
+                  <strong>${i.qty} x</strong> ${esc(i.name)} <span class="size-badge">${esc(displaySize(i.size))}</span>
+                  ${i.isSpecial ? '<span class="special-badge">Special</span>' : ''}
+                  <span style="color:var(--text-muted); font-size:12px;">(${formatMoney(i.price * i.qty)})</span>
+                </li>
+              `).join('')}
+            </ul>
+            ${order.address ? `<div class="order-meta"><strong>Address:</strong> ${esc(order.address)}</div>` : ''}
+            ${order.notes ? `<div class="order-meta"><strong>Notes:</strong> ${esc(order.notes)}</div>` : ''}
+            <div class="btn-row" style="margin-top:10px;">
+              <button class="btn btn-soft btn-sm" onclick="editOrder('${order.id}')">Edit</button>
+              <button class="btn btn-danger-soft btn-sm" onclick="deleteOrder('${order.id}')">Delete</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+  }
+
+  function toggleOrderDone(orderId) {
+    const order = appData.orders.find(o => o.id === orderId);
+    if (!order) return;
+    order.done = !order.done;
+    saveData();
+    renderDailySummary();
+  }
+
+  function deleteOrder(orderId) {
+    if (!confirm('Delete this customer order?')) return;
+    appData.orders = appData.orders.filter(o => o.id !== orderId);
+    saveData();
+    renderCalendarView();
+    showToast('Order deleted');
+  }
+
+  // ---------------- TAKE ORDERS VIEW ----------------
+  function renderOrdersView() {
+    document.getElementById('orderDatePicker').value = selectedDate;
+    switchOrderSubtab(currentOrderSubtab, false);
+  }
+
+  function onOrderDateChanged(val) {
+    if (!val) return;
+    selectedDate = val;
+    const [y, m] = val.split('-').map(Number);
+    calYear = y;
+    calMonth = m - 1;
+    if (editingOrderId) resetOrderForm(false);
+    renderOrdersView();
+  }
+
+  function shiftSelectedDate(deltaDays) {
+    const [y, m, d] = selectedDate.split('-').map(Number);
+    const dt = new Date(y, m - 1, d + deltaDays);
+    const newStr = formatDateStr(dt.getFullYear(), dt.getMonth(), dt.getDate());
+    onOrderDateChanged(newStr);
+  }
+
+  function switchOrderSubtab(tab, scroll = false) {
+    currentOrderSubtab = tab;
+    document.getElementById('subtab-menu').classList.toggle('active', tab === 'menu');
+    document.getElementById('subtab-order').classList.toggle('active', tab === 'order');
+    document.getElementById('orders-menu-panel').style.display = tab === 'menu' ? 'block' : 'none';
+    document.getElementById('orders-form-panel').style.display = tab === 'order' ? 'block' : 'none';
+
+    if (tab === 'menu') renderDailyMenuSetup();
+    if (tab === 'order') renderOrderForm();
+    if (scroll) window.scrollTo(0, 0);
+  }
+
+  function getOrderedCountForVariant(dateStr, variantId, excludeOrderId = null) {
+    let count = 0;
+    appData.orders.forEach(o => {
+      if (o.date !== dateStr || o.id === excludeOrderId) return;
+      o.items.forEach(it => {
+        if (it.variantId === variantId) count += Number(it.qty) || 0;
+      });
+    });
+    return count;
+  }
+
+  function renderDailyMenuSetup() {
+    const sortedItems = getSortedMenuLog();
+    const dm = getDailyMenu(selectedDate);
+    document.getElementById('allowSpecialToggle').checked = dm.allowSpecial;
+
+    const container = document.getElementById('dailyMenuChecklist');
+    if (sortedItems.length === 0) {
+      container.innerHTML = `
+        <div class="empty-msg">
+          Your Menu Log is empty.<br><br>
+          <button class="btn btn-primary btn-sm" onclick="switchView('settings')">Add Items in Menu & Backup</button>
+        </div>
+      `;
+    } else {
+      let html = '';
+      sortedItems.forEach(item => {
+        const sortedVars = sortSizesList(item.variants, v => v.size);
+        sortedVars.forEach(v => {
+          const savedEntry = dm.items.find(x => x.variantId === v.id);
+          const isChecked = !!savedEntry;
+          const limitVal = savedEntry && savedEntry.limit ? savedEntry.limit : '';
+          const alreadyOrdered = getOrderedCountForVariant(selectedDate, v.id);
+
+          html += `
+            <div class="item-select-row">
+              <input type="checkbox" class="check-box" ${isChecked ? 'checked' : ''}
+                onchange="toggleDailyMenuItem('${v.id}', this.checked)" />
+              <div class="item-info">
+                <div class="item-title">${esc(item.name)} <span class="size-badge">${esc(displaySize(v.size))}</span></div>
+                <div class="item-sub">${formatMoney(v.price)} ${alreadyOrdered > 0 ? `· Ordered: ${alreadyOrdered}` : ''}</div>
+              </div>
+              ${isChecked ? `
+                <input type="number" class="stock-input" min="1" placeholder="Any"
+                  value="${limitVal}" onchange="setDailyMenuLimit('${v.id}', this.value)" title="Max Quantity" />
+              ` : ''}
+            </div>
+          `;
+        });
+      });
+      container.innerHTML = html;
+    }
+
+    const spList = document.getElementById('specialMenuItemsList');
+    if (dm.specialMenuItems.length === 0) {
+      spList.innerHTML = '';
+    } else {
+      spList.innerHTML = dm.specialMenuItems.map(sp => `
+        <div class="item-select-row">
+          <div class="item-info">
+            <div class="item-title">${esc(sp.name)} <span class="size-badge">${esc(displaySize(sp.size))}</span> <span class="special-badge">Special</span></div>
+            <div class="item-sub">${formatMoney(sp.price)} ${sp.limit ? `· Max: ${sp.limit}` : ''}</div>
+          </div>
+          <button class="btn btn-danger-soft btn-sm" onclick="removeSpecialMenuItem('${sp.id}')">Remove</button>
+        </div>
+      `).join('');
+    }
+  }
+
+  function toggleDailyMenuItem(variantId, checked) {
+    const dm = ensureDailyMenu(selectedDate);
+    if (checked) {
+      if (!dm.items.find(x => x.variantId === variantId)) {
+        dm.items.push({ variantId, limit: null });
+      }
+    } else {
+      dm.items = dm.items.filter(x => x.variantId !== variantId);
+    }
+    saveData();
+    renderDailyMenuSetup();
+  }
+
+  function setDailyMenuLimit(variantId, val) {
+    const dm = ensureDailyMenu(selectedDate);
+    const entry = dm.items.find(x => x.variantId === variantId);
+    if (!entry) return;
+    const num = parseInt(val, 10);
+    entry.limit = (!isNaN(num) && num > 0) ? num : null;
+    saveData();
+  }
+
+  function toggleAllowSpecial(checked) {
+    const dm = ensureDailyMenu(selectedDate);
+    dm.allowSpecial = checked;
+    saveData();
+    showToast(checked ? 'Special orders enabled' : 'Special orders disabled');
+  }
+
+  function addSpecialMenuItem() {
+    const name = document.getElementById('specialMenuName').value.trim();
+    const size = document.getElementById('specialMenuSize').value;
+    const price = parseFloat(document.getElementById('specialMenuPrice').value);
+    const limitRaw = parseInt(document.getElementById('specialMenuLimit').value, 10);
+
+    if (!name) return showToast('Enter an item name');
+    if (isNaN(price) || price < 0) return showToast('Enter a valid price');
+
+    const dm = ensureDailyMenu(selectedDate);
+    dm.specialMenuItems.push({
+      id: uid('sp'),
+      name,
+      size,
+      price,
+      limit: (!isNaN(limitRaw) && limitRaw > 0) ? limitRaw : null
+    });
+    saveData();
+
+    document.getElementById('specialMenuName').value = '';
+    document.getElementById('specialMenuPrice').value = '';
+    document.getElementById('specialMenuLimit').value = '';
+    renderDailyMenuSetup();
+    showToast('Special item added');
+  }
+
+  function removeSpecialMenuItem(spId) {
+    const dm = ensureDailyMenu(selectedDate);
+    dm.specialMenuItems = dm.specialMenuItems.filter(x => x.id !== spId);
+    saveData();
+    renderDailyMenuSetup();
+  }
+
+  // ---------------- NEW ORDER FORM ----------------
+  function getMenuVariantsForDate(dateStr) {
+    const dm = getDailyMenu(dateStr);
+    const result = [];
+
+    const sortedLog = getSortedMenuLog();
+    sortedLog.forEach(item => {
+      const sortedVars = sortSizesList(item.variants, v => v.size);
+      sortedVars.forEach(v => {
+        const dmItem = dm.items.find(x => x.variantId === v.id);
+        if (dmItem) {
+          result.push({
+            id: v.id,
+            name: item.name,
+            size: displaySize(v.size),
+            price: v.price,
+            limit: dmItem.limit,
+            isSpecial: false
+          });
+        }
+      });
+    });
+
+    dm.specialMenuItems.forEach(sp => {
+      result.push({
+        id: sp.id,
+        name: sp.name,
+        size: displaySize(sp.size),
+        price: sp.price,
+        limit: sp.limit,
+        isSpecial: true
+      });
+    });
+
+    return result;
+  }
+
+  function toggleInlineSpecialBox() {
+    const box = document.getElementById('inlineSpecialBox');
+    const isOpen = box.style.display === 'block';
+    box.style.display = isOpen ? 'none' : 'block';
+    document.getElementById('toggleSpecialBoxBtn').textContent = isOpen
+      ? '+ Add Custom Special Order Item'
+      : 'Hide Custom Special Order';
+  }
+
+  function renderOrderForm() {
+    const dm = getDailyMenu(selectedDate);
+    const menuOptions = getMenuVariantsForDate(selectedDate);
+
+    document.getElementById('orderFormTitle').textContent = editingOrderId ? 'Edit Order' : 'New Order';
+    document.getElementById('saveOrderBtn').textContent = editingOrderId ? 'Update Order' : 'Save Order';
+    document.getElementById('cancelEditOrderBtn').style.display = editingOrderId ? 'inline-flex' : 'none';
+    document.getElementById('inlineSpecialWrapper').style.display = dm.allowSpecial ? 'block' : 'none';
+
+    const selectorEl = document.getElementById('orderMenuSelector');
+    if (menuOptions.length === 0) {
+      selectorEl.innerHTML = `
+        <div class="empty-msg" style="background:var(--bg); border-radius:10px; border:1px solid var(--border);">
+          No menu set for ${formatPrettyDate(selectedDate)} yet.<br><br>
+          <button class="btn btn-soft btn-sm" onclick="switchOrderSubtab('menu')">Set Day's Menu First</button>
+        </div>
+      `;
+    } else {
+      selectorEl.innerHTML = menuOptions.map(opt => {
+        const qty = orderCartQty[opt.id] || 0;
+        const usedByOthers = getOrderedCountForVariant(selectedDate, opt.id, editingOrderId);
+        const totalWithThis = usedByOthers + qty;
+        const limitText = opt.limit
+          ? `<span class="${totalWithThis > opt.limit ? 'over-limit' : ''}">· Left: ${Math.max(0, opt.limit - totalWithThis)} / ${opt.limit}</span>`
+          : '';
+
+        return `
+          <div class="item-select-row">
+            <div class="item-info">
+              <div class="item-title">
+                ${esc(opt.name)} <span class="size-badge">${esc(opt.size)}</span>
+                ${opt.isSpecial ? '<span class="special-badge">Special</span>' : ''}
+              </div>
+              <div class="item-sub">${formatMoney(opt.price)} ${limitText}</div>
+            </div>
+            <div class="qty-stepper">
+              <button type="button" class="qty-btn" onclick="changeOrderQty('${opt.id}', -1)">-</button>
+              <span class="qty-val">${qty}</span>
+              <button type="button" class="qty-btn" onclick="changeOrderQty('${opt.id}', 1)">+</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    const spCartEl = document.getElementById('inlineSpecialCartList');
+    spCartEl.innerHTML = inlineSpecialCart.map((sp, idx) => `
+      <div class="item-select-row">
+        <div class="item-info">
+          <div class="item-title">${sp.qty} x ${esc(sp.name)} <span class="size-badge">${esc(displaySize(sp.size))}</span> <span class="special-badge">Special</span></div>
+          <div class="item-sub">${formatMoney(sp.price)} each</div>
+        </div>
+        <button class="btn btn-danger-soft btn-sm" onclick="removeInlineSpecial(${idx})">Remove</button>
+      </div>
+    `).join('');
+
+    updateLiveOrderTotal();
+  }
+
+  function changeOrderQty(variantId, delta) {
+    const next = (orderCartQty[variantId] || 0) + delta;
+    if (next <= 0) delete orderCartQty[variantId];
+    else orderCartQty[variantId] = next;
+    renderOrderForm();
+  }
+
+  function addInlineSpecialToCart() {
+    const name = document.getElementById('inlineSpecialName').value.trim();
+    const size = document.getElementById('inlineSpecialSize').value;
+    const price = parseFloat(document.getElementById('inlineSpecialPrice').value);
+    const qty = parseInt(document.getElementById('inlineSpecialQty').value, 10) || 1;
+
+    if (!name) return showToast('Enter special item name');
+    if (isNaN(price) || price < 0) return showToast('Enter valid price');
+
+    inlineSpecialCart.push({ id: uid('cus_sp'), name, size, price, qty });
+    document.getElementById('inlineSpecialName').value = '';
+    document.getElementById('inlineSpecialPrice').value = '';
+    document.getElementById('inlineSpecialQty').value = '1';
+    document.getElementById('inlineSpecialBox').style.display = 'none';
+    document.getElementById('toggleSpecialBoxBtn').textContent = '+ Add Custom Special Order Item';
+    renderOrderForm();
+  }
+
+  function removeInlineSpecial(idx) {
+    inlineSpecialCart.splice(idx, 1);
+    renderOrderForm();
+  }
+
+  function updateLiveOrderTotal() {
+    const menuOptions = getMenuVariantsForDate(selectedDate);
+    let total = 0;
+    menuOptions.forEach(opt => {
+      const q = orderCartQty[opt.id] || 0;
+      total += q * Number(opt.price);
+    });
+    inlineSpecialCart.forEach(sp => {
+      total += Number(sp.qty) * Number(sp.price);
+    });
+    document.getElementById('liveOrderTotal').textContent = formatMoney(total);
+  }
+
+  function saveCustomerOrder() {
+    const customerName = document.getElementById('custName').value.trim();
+    const address = document.getElementById('custAddress').value.trim();
+    const notes = document.getElementById('custNotes').value.trim();
+
+    if (!customerName) return showToast('Enter customer name');
+
+    const menuOptions = getMenuVariantsForDate(selectedDate);
+    const itemsToSave = [];
+
+    menuOptions.forEach(opt => {
+      const qty = orderCartQty[opt.id] || 0;
+      if (qty > 0) {
+        itemsToSave.push({
+          variantId: opt.id,
+          name: opt.name,
+          size: opt.size,
+          price: opt.price,
+          qty,
+          isSpecial: opt.isSpecial
+        });
+      }
+    });
+
+    inlineSpecialCart.forEach(sp => {
+      itemsToSave.push({
+        variantId: sp.id,
+        name: sp.name,
+        size: displaySize(sp.size),
+        price: sp.price,
+        qty: sp.qty,
+        isSpecial: true
+      });
+    });
+
+    if (itemsToSave.length === 0) return showToast('Add at least 1 item');
+
+    if (editingOrderId) {
+      const idx = appData.orders.findIndex(o => o.id === editingOrderId);
+      if (idx !== -1) {
+        appData.orders[idx] = {
+          ...appData.orders[idx],
+          date: selectedDate,
+          customerName,
+          items: itemsToSave,
+          address,
+          notes
+        };
+      }
+      showToast('Order updated');
+    } else {
+      appData.orders.push({
+        id: uid('ord'),
+        date: selectedDate,
+        customerName,
+        items: itemsToSave,
+        address,
+        notes,
+        done: false,
+        createdAt: Date.now()
+      });
+      showToast('Order saved');
+    }
+
+    saveData();
+    resetOrderForm();
+    renderOrderForm();
+  }
+
+  function editOrder(orderId) {
+    const order = appData.orders.find(o => o.id === orderId);
+    if (!order) return;
+
+    selectedDate = order.date;
+    const [y, m] = order.date.split('-').map(Number);
+    calYear = y;
+    calMonth = m - 1;
+
+    editingOrderId = order.id;
+    orderCartQty = {};
+    inlineSpecialCart = [];
+
+    const menuOptions = getMenuVariantsForDate(selectedDate);
+    const menuIds = new Set(menuOptions.map(o => o.id));
+
+    order.items.forEach(it => {
+      if (menuIds.has(it.variantId)) {
+        orderCartQty[it.variantId] = (orderCartQty[it.variantId] || 0) + it.qty;
+      } else {
+        inlineSpecialCart.push({
+          id: it.variantId || uid('cus_sp'),
+          name: it.name,
+          size: displaySize(it.size),
+          price: it.price,
+          qty: it.qty
+        });
+      }
+    });
+
+    document.getElementById('custName').value = order.customerName;
+    document.getElementById('custAddress').value = order.address || '';
+    document.getElementById('custNotes').value = order.notes || '';
+
+    currentOrderSubtab = 'order';
+    switchView('orders');
+  }
+
+  function resetOrderForm(rerender = true) {
+    editingOrderId = null;
+    orderCartQty = {};
+    inlineSpecialCart = [];
+    document.getElementById('custName').value = '';
+    document.getElementById('custAddress').value = '';
+    document.getElementById('custNotes').value = '';
+    document.getElementById('inlineSpecialBox').style.display = 'none';
+    document.getElementById('toggleSpecialBoxBtn').textContent = '+ Add Custom Special Order Item';
+    if (rerender) renderOrderForm();
+  }
+
+  // ---------------- MENU & BACKUP (SETTINGS) ----------------
+  function renderSettingsView() {
+    document.getElementById('currencySelect').value = appData.currency;
+    renderSizePriceInputs();
+    renderSettingsMenuLog();
+    renderBackupStatus();
+  }
+
+  function toggleSizeOption(size) {
+    activeSizes[size] = !activeSizes[size];
+    renderSizePriceInputs();
+  }
+
+  function renderSizePriceInputs() {
+    SIZE_ORDER.forEach(sz => {
+      document.getElementById(`sizeBtn-${sz}`).classList.toggle('active', activeSizes[sz]);
+    });
+
+    const container = document.getElementById('sizePricesContainer');
+    const selected = SIZE_ORDER.filter(sz => activeSizes[sz]);
+
+    if (selected.length === 0) {
+      container.innerHTML = '<div style="font-size:12px; color:var(--danger); margin-bottom:8px;">Select at least one size above.</div>';
+      return;
+    }
+
+    container.innerHTML = selected.map(sz => `
+      <div class="size-price-row">
+        <span>${sz}</span>
+        <input type="number" min="0" step="0.01" placeholder="Price (${appData.currency})"
+          value="${esc(sizePrices[sz])}"
+          oninput="sizePrices['${sz}'] = this.value" />
+      </div>
+    `).join('');
+  }
+
+  function saveMenuItem() {
+    const name = document.getElementById('newItemName').value.trim();
+    if (!name) return showToast('Enter an item name');
+
+    const sizes = SIZE_ORDER.filter(sz => activeSizes[sz]);
+    if (sizes.length === 0) return showToast('Select at least one size');
+
+    const existingItem = editingItemId ? appData.menuLog.find(i => i.id === editingItemId) : null;
+    const variants = [];
+
+    for (const sz of sizes) {
+      const price = parseFloat(sizePrices[sz]);
+      if (isNaN(price) || price < 0) {
+        return showToast(`Enter a valid price for ${sz}`);
+      }
+      const oldVar = existingItem
+        ? existingItem.variants.find(v => displaySize(v.size) === sz)
+        : null;
+      variants.push({
+        id: oldVar ? oldVar.id : uid('var'),
+        size: sz,
+        price
+      });
+    }
+
+    if (existingItem) {
+      existingItem.name = name;
+      existingItem.variants = variants;
+      showToast('Item updated');
+    } else {
+      appData.menuLog.push({
+        id: uid('item'),
+        name,
+        variants
+      });
+      showToast('Item saved');
+    }
+
+    saveData();
+    resetItemForm();
+    renderSettingsMenuLog();
+  }
+
+  function editMenuItem(itemId) {
+    const item = appData.menuLog.find(i => i.id === itemId);
+    if (!item) return;
+
+    editingItemId = item.id;
+    document.getElementById('newItemName').value = item.name;
+    document.getElementById('itemFormTitle').textContent = 'Edit Menu Item';
+    document.getElementById('saveItemBtn').textContent = 'Update Item';
+    document.getElementById('cancelItemEditBtn').style.display = 'inline-flex';
+
+    activeSizes = { S: false, M: false, L: false, '1-Size': false };
+    sizePrices = { S: '', M: '', L: '', '1-Size': '' };
+
+    item.variants.forEach(v => {
+      const sz = displaySize(v.size);
+      const key = SIZE_ORDER.includes(sz) ? sz : '1-Size';
+      activeSizes[key] = true;
+      sizePrices[key] = String(v.price);
+    });
+
+    renderSizePriceInputs();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function deleteMenuItem(itemId) {
+    if (!confirm('Remove this item from the Menu Log?')) return;
+    const item = appData.menuLog.find(i => i.id === itemId);
+    if (item) {
+      const varIds = new Set(item.variants.map(v => v.id));
+      Object.values(appData.dailyMenus).forEach(dm => {
+        if (dm.items) dm.items = dm.items.filter(x => !varIds.has(x.variantId));
+      });
+    }
+    appData.menuLog = appData.menuLog.filter(i => i.id !== itemId);
+    saveData();
+    if (editingItemId === itemId) resetItemForm();
+    renderSettingsMenuLog();
+    showToast('Item deleted');
+  }
+
+  function resetItemForm() {
+    editingItemId = null;
+    document.getElementById('newItemName').value = '';
+    document.getElementById('itemFormTitle').textContent = 'Add Menu Item';
+    document.getElementById('saveItemBtn').textContent = 'Save Item';
+    document.getElementById('cancelItemEditBtn').style.display = 'none';
+    activeSizes = { S: false, M: true, L: false, '1-Size': false };
+    sizePrices = { S: '', M: '', L: '', '1-Size': '' };
+    renderSizePriceInputs();
+  }
+
+  function renderSettingsMenuLog() {
+    const sorted = getSortedMenuLog();
+    const listEl = document.getElementById('settingsMenuLogList');
+
+    if (sorted.length === 0) {
+      listEl.innerHTML = '<div class="empty-msg">No items in your log yet. Add your first item above.</div>';
+      return;
+    }
+
+    listEl.innerHTML = sorted.map(item => {
+      const sortedVars = sortSizesList(item.variants, v => v.size);
+      return `
+        <div class="item-select-row">
+          <div class="item-info">
+            <div class="item-title">${esc(item.name)}</div>
+            <div class="item-sub">
+              ${sortedVars.map(v => `<span class="size-badge">${esc(displaySize(v.size))}: ${formatMoney(v.price)}</span>`).join(' ')}
+            </div>
+          </div>
+          <div style="display:flex; gap:6px;">
+            <button class="btn btn-soft btn-sm" onclick="editMenuItem('${item.id}')">Edit</button>
+            <button class="btn btn-danger-soft btn-sm" onclick="deleteMenuItem('${item.id}')">Delete</button>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function changeCurrency(val) {
+    appData.currency = val;
+    saveData();
+    renderSettingsView();
+    showToast(`Currency set to ${val}`);
+  }
+
+  // Init
+  renderCalendarView();
+  initStorageProtection();
+</script>
+</body>
+</html>
